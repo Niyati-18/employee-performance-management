@@ -1,0 +1,10 @@
+# Verified Power Apps Label Control
+# Generated from Power Apps Studio Code View
+
+- lblHeader:
+    Control: Label@2.5.1
+    Properties:
+      BorderColor: =RGBA(0, 18, 107, 1)
+      Font: =Font.'Open Sans'
+      X: =40
+      Y: =40
