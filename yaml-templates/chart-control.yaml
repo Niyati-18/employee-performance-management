@@ -1,0 +1,44 @@
+
+# Verified Power Apps Column Chart Controls
+
+- Title2:
+    Control: Label@2.5.1
+    Group: chtDepartmentPerformance
+    Properties:
+      Align: =Align.Center
+      BorderColor: =RGBA(0, 0, 0, 1)
+      Font: =Font.'Open Sans'
+      Height: =25
+      Size: =14
+      Text: ="Chart Title"
+      Width: =400
+      X: =160
+      Y: =160
+- ColumnChart1:
+    Control: BarChart@2.4.0
+    Group: chtDepartmentPerformance
+    Properties:
+      Items.Labels: =City
+      Items.Series1: =Area
+      Items.Series2: =Density
+      Items.Series3: =Population
+      Items.Series4: =Population
+      Items.Series5: =Population
+      Items.Series6: =Population
+      Items.Series7: =Population
+      Items.Series8: =Population
+      Items.Series9: =Population
+      X: =160
+      Y: =190
+- Legend1:
+    Control: Legend@2.1.0
+    Group: chtDepartmentPerformance
+    Properties:
+      Font: =Font.'Open Sans'
+      Height: =80
+      ItemColorSet: =ColumnChart1.ItemColorSet
+      Items: =ColumnChart1.SeriesLabels
+      Items.Value: =Value
+      Width: =320
+      X: =200
+      Y: =600
