@@ -1,0 +1,12 @@
+
+Title,EmployeeID,AttendanceDate,AttendanceStatus,CheckIn,CheckOut,Remarks
+Aarav Mehta,EMP001,2026-08-12,Present,2026-08-12 09:00 AM,2026-08-12 06:00 PM,Regular working day
+Isha Desai,EMP002,2026-08-12,Present,2026-08-12 09:15 AM,2026-08-12 06:05 PM,Regular working day
+Vivaan Shah,EMP003,2026-08-12,Work From Home,2026-08-12 09:00 AM,2026-08-12 05:45 PM,Worked remotely
+Anaya Patel,EMP004,2026-08-12,Half Day,2026-08-12 09:15 AM,2026-08-12 01:30 PM,Approved half-day
+Reyansh Joshi,EMP005,2026-08-12,Absent,,,No attendance recorded
+Diya Rao,EMP006,2026-08-12,Leave,,,Approved leave
+Kabir Shah,EMP007,2026-08-12,Present,2026-08-12 08:55 AM,2026-08-12 05:50 PM,Regular working day
+Myra Mehta,EMP008,2026-08-12,Work From Home,2026-08-12 09:20 AM,2026-08-12 06:00 PM,Worked remotely
+Advik Patel,EMP009,2026-08-12,Present,2026-08-12 09:05 AM,2026-08-12 05:50 PM,Regular working day
+Saanvi Desai,EMP010,2026-08-12,Present,2026-08-12 08:50 AM,2026-08-12 05:45 PM,Regular working day
