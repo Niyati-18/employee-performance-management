@@ -1,90 +1,147 @@
-# Employee Performance Management – Design Styles
 
-This document defines six original UI design styles for the Employee Performance Management application in Microsoft Power Apps Canvas Apps.
+# Design Styles
 
-The AI must present these styles as design choices before generating the application UI. Each style must have a distinct visual identity and must not copy existing reference project layouts.
+This document describes six visual themes for the Employee Performance Management System.
+
+Each theme provides a different visual direction while maintaining a professional and user-friendly experience.
 
 ## 1. Executive Luxe
 
-**Design direction:** Premium, elegant and executive-focused.
+**Design concept:** Premium corporate dashboard.
 
-- Primary colours: Deep navy, ivory and muted gold.
-- Background: Soft ivory.
-- Cards: White with subtle shadows and refined borders.
-- Typography: Elegant headings with clean, readable body text.
-- Dashboard: Large performance indicators, department summaries and top performer highlights.
-- Tables: Minimal borders, clear spacing and refined status indicators.
-- Best suited for: Senior management and HR leadership.
+Color palette:
+- Navy: #172554
+- Gold: #D4AF37
+- Ivory: #FFFEF7
+- Slate: #475569
+- White: #FFFFFF
+
+Design characteristics:
+- Premium dashboard appearance.
+- Elegant typography.
+- Dark navy navigation.
+- Gold highlights for important metrics.
+- Clean white information cards.
+
+Recommended for: Executive and management dashboards.
 
 ## 2. Modern Minimal
 
-**Design direction:** Clean, simple and highly professional.
+**Design concept:** Clean and simple enterprise interface.
 
-- Primary colours: White, soft grey and muted blue.
-- Background: Very light grey.
-- Cards: White with subtle borders and minimal shadows.
-- Typography: Modern sans-serif with clear hierarchy.
-- Dashboard: Balanced KPI cards, simple charts and structured information.
-- Tables: Clean rows, subtle separators and compact filters.
-- Best suited for: Everyday employee and HR management.
+Color palette:
+- White: #FFFFFF
+- Light Grey: #F8FAFC
+- Blue: #2563EB
+- Dark Slate: #1E293B
+- Grey: #64748B
+
+Design characteristics:
+- Minimal visual elements.
+- Plenty of whitespace.
+- Simple cards and tables.
+- Clear typography.
+- Subtle borders and shadows.
+
+Recommended for: Employee lists, attendance, and daily operations.
 
 ## 3. Soft Lavender
 
-**Design direction:** Contemporary, friendly and visually refined.
+**Design concept:** Friendly and modern workspace.
 
-- Primary colours: Lavender, white and slate.
-- Background: Very light lavender.
-- Cards: White with soft lavender accents.
-- Typography: Modern, approachable and readable.
-- Dashboard: Rounded KPI cards, progress indicators and performance summaries.
-- Tables: Soft row highlights and clearly differentiated status labels.
-- Best suited for: Employee engagement and performance tracking.
+Color palette:
+- Lavender: #EDE9FE
+- Purple: #7C3AED
+- Light Background: #FAF9FF
+- Dark Text: #312E81
+- White: #FFFFFF
+
+Design characteristics:
+- Soft background colors.
+- Rounded cards.
+- Gentle visual contrast.
+- Friendly interface elements.
+- Subtle purple highlights.
+
+Recommended for: Employee profiles and goal tracking.
 
 ## 4. Emerald Corporate
 
-**Design direction:** Confident, trustworthy and corporate.
+**Design concept:** Professional and data-focused dashboard.
 
-- Primary colours: Forest green, cream and charcoal.
-- Background: Warm off-white.
-- Cards: White with restrained green accents.
-- Typography: Strong headings and professional body text.
-- Dashboard: Performance trends, attendance summaries and goal completion.
-- Tables: Structured rows with green performance indicators.
-- Best suited for: Corporate HR teams and department managers.
+Color palette:
+- Dark Green: #064E3B
+- Emerald: #059669
+- Mint: #D1FAE5
+- Light Background: #F0FDF4
+- White: #FFFFFF
+
+Design characteristics:
+- Green-based visual identity.
+- Clear performance indicators.
+- Organized data cards.
+- Professional charts.
+- Positive and progress-oriented appearance.
+
+Recommended for: Performance reviews and employee goals.
 
 ## 5. Midnight Analytics
 
-**Design direction:** Sophisticated, data-focused and technology-inspired.
+**Design concept:** Dark analytics dashboard.
 
-- Primary colours: Midnight navy, teal and cool grey.
-- Background: Deep navy or dark charcoal.
-- Cards: Slightly lighter dark surfaces with subtle borders.
-- Typography: High-contrast, modern and readable.
-- Dashboard: Prominent analytics, charts, score indicators and performance trends.
-- Tables: Dark surfaces with clear text contrast and restrained teal highlights.
-- Best suited for: Management teams that frequently monitor analytics.
+Color palette:
+- Background: #0F172A
+- Card Background: #1E293B
+- Primary Blue: #38BDF8
+- Accent Purple: #A78BFA
+- Main Text: #F8FAFC
+- Secondary Text: #94A3B8
+
+Design characteristics:
+- Dark interface.
+- High-contrast information cards.
+- Bright chart highlights.
+- Clear data visualizations.
+- Modern analytics appearance.
+
+Recommended for: Dashboard analytics and management reports.
 
 ## 6. Warm Professional
 
-**Design direction:** Welcoming, balanced and professional.
+**Design concept:** Comfortable and approachable corporate interface.
 
-- Primary colours: Warm beige, terracotta and deep brown.
-- Background: Soft cream.
-- Cards: White and warm neutral surfaces.
-- Typography: Clean sans-serif with balanced heading weights.
-- Dashboard: Employee summaries, performance ratings and goal progress.
-- Tables: Warm neutral row backgrounds and clear status indicators.
-- Best suited for: HR teams that prefer a softer corporate appearance.
+Color palette:
+- Warm Background: #FFF7ED
+- Orange: #EA580C
+- Brown: #78350F
+- Cream: #FFFBEB
+- White: #FFFFFF
+- Dark Text: #292524
 
-## Design Selection Rules
+Design characteristics:
+- Warm neutral backgrounds.
+- Soft card surfaces.
+- Comfortable typography.
+- Simple navigation.
+- Subtle orange highlights.
 
-1. Present all six styles when the user asks to choose a design.
-2. Explain the visual identity of each style before selection.
-3. Do not force one design on the user.
-4. Allow the user to select a style or request a combination of styles.
-5. Keep the selected style consistent across all application screens.
-6. Do not copy layouts, colours or visual assets from the reference project.
-7. Prioritise professional appearance, readability and usability.
-8. Use only controls and properties supported by Microsoft Power Apps Canvas Apps.
-9. Adapt each style to the available screen size and Power Apps capabilities.
-10. Do not sacrifice functionality for appearance.
+Recommended for: Employee management and HR operations.
+
+## Theme Selection Guidelines
+
+When selecting a theme:
+
+- Maintain readability and accessibility.
+- Keep colors consistent across all screens.
+- Use the same typography throughout the application.
+- Ensure status colors remain easy to recognize.
+- Avoid excessive decorative elements.
+- Maintain a professional enterprise appearance.
+
+## Recommended Starting Theme
+
+**Modern Minimal** is the recommended starting theme for this project.
+
+It provides a clean, professional appearance and works well with employee tables, KPI cards, attendance records, performance charts, and goal progress indicators.
+
+The selected theme can be customized during Power Apps development.
