@@ -1,11 +1,12 @@
+
 Title,EmployeeID,Email,Department,Designation,ManagerEmail,JoiningDate,EmploymentStatus
-Rahul Sharma,EMP001,rahul@example.com,IT,Software Developer,manager1@example.com,2023-01-15,Active
-Priya Patel,EMP002,priya@example.com,HR,HR Executive,manager2@example.com,2022-06-10,Active
-Amit Shah,EMP003,amit@example.com,Finance,Financial Analyst,manager3@example.com,2024-02-20,Active
-Neha Desai,EMP004,neha@example.com,IT,Data Analyst,manager1@example.com,2023-08-05,Active
-Karan Mehta,EMP005,karan@example.com,Marketing,Marketing Executive,manager4@example.com,2022-11-12,Active
-Riya Joshi,EMP006,riya@example.com,IT,UI UX Designer,manager1@example.com,2024-04-18,Active
-Arjun Patel,EMP007,arjun@example.com,Finance,Accountant,manager3@example.com,2023-03-22,Active
-Sneha Shah,EMP008,sneha@example.com,HR,Recruiter,manager2@example.com,2021-09-14,Active
-Dev Mehta,EMP009,dev@example.com,Marketing,Content Specialist,manager4@example.com,2023-12-01,Active
-Ananya Rao,EMP010,ananya@example.com,IT,Project Manager,manager1@example.com,2020-07-25,Active
+Aarav Mehta,EMP001,aarav.mehta@example.com,IT,Backend Developer,manager1@example.com,2023-02-14,Active
+Isha Desai,EMP002,isha.desai@example.com,HR,Talent Acquisition Specialist,manager2@example.com,2022-07-08,Active
+Vivaan Shah,EMP003,vivaan.shah@example.com,Finance,Accounts Executive,manager3@example.com,2024-11-21,Active
+Anaya Patel,EMP004,anaya.patel@example.com,Marketing,Digital Marketing Analyst,manager4@example.com,2023-03-05,Active
+Reyansh Joshi,EMP005,reyansh.joshi@example.com,IT,Data Engineer,manager1@example.com,2021-09-17,Active
+Diya Rao,EMP006,diya.rao@example.com,HR,HR Coordinator,manager2@example.com,2025-01-12,On Leave
+Kabir Shah,EMP007,kabir.shah@example.com,Finance,Financial Associate,manager3@example.com,2022-06-24,Active
+Myra Mehta,EMP008,myra.mehta@example.com,Marketing,Content Strategist,manager4@example.com,2023-12-02,Active
+Advik Patel,EMP009,advik.patel@example.com,IT,QA Engineer,manager1@example.com,2024-04-19,Inactive
+Saanvi Desai,EMP010,saanvi.desai@example.com,Finance,Financial Analyst,manager3@example.com,2020-08-30,Active
