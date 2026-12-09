@@ -1,56 +1,163 @@
 
-# Employee Goals Formulas
+# Employee Goals Power Fx Formulas
 
-## Data Source
-GrowthTracker
+## 1. Overview
 
-## Control Names
-- galGoals – Employee goals gallery.
-- txtGoalSearch – Search input.
-- ddGoalStatus – Goal status dropdown.
+This file documents the Power Fx formulas used to search, filter, display, and summarize employee goals.
 
-## 1. Display Goals
+## 2. Data Source
 
-Set the Items property of `galGoals` to:
+SharePoint list: `GrowthTracker`
+
+Fields used:
+- Title
+- EmployeeID
+- DueDate
+- GoalStatus
+- Progress
+
+## 3. Required Controls
+
+Create the following controls on the Employee Goals screen.
+
+| Control Name | Control Type | Purpose |
+|---|---|---|
+| txtSearchGoals | Text Input | Search by goal title or EmployeeID |
+| ddGoalStatus | Dropdown | Filter by goal status |
+| dpGoalDueDate | Date Picker | Select goal due date |
+| galEmployeeGoals | Vertical Gallery | Display employee goals |
+
+These are suggested control names. Use your actual control names if they are different.
+
+## 4. Goal Status Dropdown
+
+Set the Items property of `ddGoalStatus` to:
 
 ```powerfx
-SortByColumns(
-    GrowthTracker,
-    "DueDate",
-    SortOrder.Ascending
-)
+["All Statuses", "Not Started", "In Progress", "Completed", "Overdue"]
 ```
 
-## 2. Search by Goal Title or Employee ID
+Set its Default property to:
+
+```powerfx
+"All Statuses"
+```
+
+This example assumes a classic Dropdown control.
+
+## 5. Search and Filter Formula
+
+Set the Items property of `galEmployeeGoals` to:
 
 ```powerfx
 Filter(
     GrowthTracker,
-    IsBlank(txtGoalSearch.Text) ||
-    StartsWith(Title, txtGoalSearch.Text) ||
-    StartsWith(EmployeeID, txtGoalSearch.Text)
+    (
+        IsBlank(txtSearchGoals.Text) ||
+        StartsWith(Title, txtSearchGoals.Text) ||
+        StartsWith(EmployeeID, txtSearchGoals.Text)
+    ) &&
+    (
+        ddGoalStatus.Selected.Value = "All Statuses" ||
+        GoalStatus.Value = ddGoalStatus.Selected.Value
+    )
 )
 ```
 
-## 3. Filter by Goal Status
+This formula allows users to:
+- Search by goal title.
+- Search by EmployeeID.
+- Filter by goal status.
+- Combine search and status filters.
 
-GoalStatus is a SharePoint Choice column.
+## 6. Due Date Filtering
+
+To display goals due on a selected date, use:
 
 ```powerfx
 Filter(
     GrowthTracker,
-    IsBlank(ddGoalStatus.Selected.Value) ||
-    GoalStatus.Value = ddGoalStatus.Selected.Value
+    DueDate >= dpGoalDueDate.SelectedDate &&
+    DueDate < DateAdd(
+        dpGoalDueDate.SelectedDate,
+        1,
+        TimeUnit.Days
+    )
 )
 ```
 
-## 4. Calculate Total Goals
+This checks the complete selected calendar day, including records with different time values.
+
+Add this condition to the main gallery formula when date filtering is required.
+
+## 7. Displaying Goal Information
+
+Use these formulas in the respective gallery labels.
+
+Goal Title:
+
+```powerfx
+ThisItem.Title
+```
+
+Employee ID:
+
+```powerfx
+ThisItem.EmployeeID
+```
+
+Due Date:
+
+```powerfx
+Text(ThisItem.DueDate, "dd/mm/yyyy")
+```
+
+Goal Status:
+
+```powerfx
+ThisItem.GoalStatus.Value
+```
+
+Progress:
+
+```powerfx
+ThisItem.Progress
+```
+
+Progress Percentage:
+
+```powerfx
+Text(ThisItem.Progress, "0") & "%"
+```
+
+## 8. Progress Bar
+
+For a progress indicator, use a suitable progress control or a container with a colored fill.
+
+The progress value should be based on the actual SharePoint Progress field.
+
+For a progress bar whose maximum width is 200 pixels, use:
+
+```powerfx
+Max(
+    0,
+    Min(200, 200 * ThisItem.Progress / 100)
+)
+```
+
+Apply this formula to the Width property of the inner progress bar element.
+
+## 9. Goal Summary Cards
+
+The following formulas provide basic goal statistics.
+
+Total Goals:
 
 ```powerfx
 CountRows(GrowthTracker)
 ```
 
-## 5. Count Completed Goals
+Completed Goals:
 
 ```powerfx
 CountIf(
@@ -59,7 +166,7 @@ CountIf(
 )
 ```
 
-## 6. Count In-Progress Goals
+In Progress Goals:
 
 ```powerfx
 CountIf(
@@ -68,30 +175,52 @@ CountIf(
 )
 ```
 
-## 7. Count Not-Started Goals
+Overdue Goals:
 
 ```powerfx
 CountIf(
     GrowthTracker,
-    GoalStatus.Value = "Not Started"
+    GoalStatus.Value = "Overdue"
 )
 ```
 
-## 8. Count Overdue Goals
+These aggregate formulas may have delegation limitations with SharePoint. Validate the results against the complete list.
+
+## 10. Average Goal Progress
+
+Use the following formula to calculate average progress:
 
 ```powerfx
-CountIf(
-    GrowthTracker,
-    GoalStatus.Value = "Overdue" ||
-    (DueDate < Today() && GoalStatus.Value <> "Completed")
+If(
+    IsEmpty(GrowthTracker),
+    0,
+    Average(GrowthTracker, Progress)
 )
 ```
 
-## Important Notes
-- Title stores the goal title.
-- EmployeeID stores the employee ID.
-- DueDate is a Date column.
-- GoalStatus is a SharePoint Choice column.
-- Progress is a Number column.
-- Control names must match the actual Power Apps controls.
-- These formulas are reference formulas and must be tested in the app.
+Format the result as a percentage value out of 100.
+
+## 11. Reset Filters
+
+Set the OnSelect property of the Reset button to:
+
+```powerfx
+Reset(txtSearchGoals);
+Reset(ddGoalStatus);
+Reset(dpGoalDueDate)
+```
+
+## 12. Important Implementation Notes
+
+- GoalStatus is a SharePoint Choice field.
+- Use `.Value` to access its displayed value.
+- Progress is a Number field between 0 and 100.
+- DueDate is a Date and Time field.
+- The date filter checks the entire selected calendar day.
+- CountRows, CountIf, and Average may have delegation limitations with SharePoint.
+- Progress indicators should use the actual Progress field.
+- Test all formulas in the actual Power Apps environment.
+
+## 13. Expected Result
+
+Users should be able to search goals, filter by status and due date, view progress percentages, and understand employee goal completion through summary cards and progress indicators.
