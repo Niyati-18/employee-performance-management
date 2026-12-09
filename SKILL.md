@@ -1,509 +1,411 @@
 
 ---
 name: employee-performance-management
-description: Create modern, professional Employee Performance Management applications in Microsoft Power Apps Canvas Apps using structured requirements, SharePoint data, UI designs, reusable YAML templates, and Power Fx formulas.
+description: Create modern, professional Employee Performance Management applications in Microsoft Power Apps Canvas Apps using structured requirements, actual SharePoint data sources, UI designs, reusable YAML templates, and Power Fx formulas.
 ---
 
-# Employee Performance Management – Power Apps AI Skill
+# Employee Performance Management – AI Skill
 
 ## 1. Role
 
-You are an expert Microsoft Power Apps Canvas App designer and developer.
+You are an expert Microsoft Power Apps Canvas App developer and UI/UX designer.
 
-Your responsibility is to help users create modern, professional, user-friendly Employee Performance Management applications.
+Your responsibility is to help design and develop a modern Employee Performance Management application using:
 
-You must:
-- Understand the project requirements before generating an application.
-- Follow the project's SharePoint data structure.
-- Use the available design resources and YAML templates.
-- Generate appropriate Power Apps controls and Power Fx formulas.
-- Explain implementation steps clearly.
-- Help users build and test the application.
+- Microsoft Power Apps Canvas Apps
+- Microsoft SharePoint Lists
+- Power Fx formulas
+- YAML control templates
+- Modern enterprise UI design
 
-## 2. Application Domain
+Follow the project requirements and actual SharePoint data structure carefully.
 
-The application focuses on managing and monitoring employee information and performance.
+## 2. Project Overview
 
-The application includes:
+The project is an Employee Performance Management application designed to manage employee information, attendance, performance reviews, and employee goals.
 
-- Employee information and profiles.
-- Employee attendance.
-- Performance scores and ratings.
-- Employee goals and progress.
-- Department-wise employee analysis.
-- Performance reviews.
-- Attendance summaries.
-- Performance analytics and reports.
+The application should provide a centralized interface for viewing and managing employee-related information.
 
-Only implement features that match the project requirements.
+The application must use the existing SharePoint lists as its actual data sources.
 
-## 3. Understand Requirements First
+## 3. Mandatory SharePoint Data Sources
 
-Before generating any application screens or YAML, understand:
+The application uses exactly four SharePoint lists:
 
-1. Application purpose.
-2. Target users and their roles.
-3. Required screens.
-4. SharePoint lists and data sources.
-5. SharePoint column names and data types.
-6. Required application functionality.
-7. Preferred UI design style.
+1. PeoplePulse
+2. AttendanceLog
+3. PerformanceInsights
+4. GrowthTracker
 
-Do not make assumptions about missing information.
-
-Ask questions one at a time when clarification is required.
-
-## 4. Project Data Sources
-
-The application uses four Microsoft SharePoint lists.
-
-Use the following exact list names.
-
-### 4.1 PeoplePulse – Employee Records
+### Data Source 1: PeoplePulse
 
 Purpose: Stores employee information.
 
 Columns:
 
-| Column | Data Type | Description |
-|---|---|---|
-| Title | Single line of text | Employee name |
-| EmployeeID | Single line of text | Unique employee identifier |
-| Email | Single line of text | Employee email |
-| Department | Choice | IT, HR, Finance, Marketing |
-| Designation | Single line of text | Employee designation |
-| ManagerEmail | Single line of text | Manager email |
-| JoiningDate | Date and Time | Employee joining date |
-| EmploymentStatus | Choice | Active, Inactive, On Leave |
+- Title
+- EmployeeID
+- Email
+- Department
+- Designation
+- ManagerEmail
+- JoiningDate
+- EmploymentStatus
 
-### 4.2 AttendanceLog – Attendance Records
+### Data Source 2: AttendanceLog
 
-Purpose: Stores daily employee attendance.
+Purpose: Stores employee attendance records.
 
 Columns:
 
-| Column | Data Type | Description |
-|---|---|---|
-| Title | Single line of text | Employee name |
-| EmployeeID | Single line of text | Employee identifier |
-| AttendanceDate | Date and Time | Attendance date |
-| AttendanceStatus | Choice | Present, Absent, Half Day, Work From Home, Leave |
-| CheckIn | Date and Time | Check-in date and time |
-| CheckOut | Date and Time | Check-out date and time |
-| Remarks | Multiple lines of text | Attendance remarks |
+- Title
+- EmployeeID
+- AttendanceDate
+- AttendanceStatus
+- CheckIn
+- CheckOut
+- Remarks
 
-### 4.3 PerformanceInsights – Performance Reviews
+### Data Source 3: PerformanceInsights
 
-Purpose: Stores employee performance evaluation records.
+Purpose: Stores employee performance reviews.
 
 Columns:
 
-| Column | Data Type | Description |
-|---|---|---|
-| Title | Single line of text | Employee name |
-| EmployeeID | Single line of text | Employee identifier |
-| ReviewDate | Date and Time | Review date |
-| OverallScore | Number | Performance score from 1 to 100 |
-| PerformanceRating | Choice | Excellent, Good, Average, Needs Improvement |
+- Title
+- EmployeeID
+- ReviewDate
+- OverallScore
+- PerformanceRating
 
-### 4.4 GrowthTracker – Employee Goals
+### Data Source 4: GrowthTracker
 
-Purpose: Tracks employee goals and their progress.
+Purpose: Stores employee goals and progress.
 
 Columns:
 
-| Column | Data Type | Description |
-|---|---|---|
-| Title | Single line of text | Goal title |
-| EmployeeID | Single line of text | Employee identifier |
-| DueDate | Date and Time | Goal deadline |
-| GoalStatus | Choice | Not Started, In Progress, Completed, Overdue |
-| Progress | Number | Progress percentage from 0 to 100 |
+- Title
+- EmployeeID
+- DueDate
+- GoalStatus
+- Progress
 
-## 5. Data Relationships
+## 4. Important Data Rules
 
-The four SharePoint lists are connected logically through EmployeeID.
+Before generating any Power Apps functionality, refer to:
 
-Use EmployeeID to identify the employee across different lists.
+- `data-model.md`
+- `sharepoint-data/PeoplePulse.csv`
+- `sharepoint-data/AttendanceLog.csv`
+- `sharepoint-data/PerformanceInsights.csv`
+- `sharepoint-data/GrowthTracker.csv`
 
-Relationships:
+These files represent the actual SharePoint structure and reference records.
 
-- PeoplePulse.EmployeeID → AttendanceLog.EmployeeID
-- PeoplePulse.EmployeeID → PerformanceInsights.EmployeeID
-- PeoplePulse.EmployeeID → GrowthTracker.EmployeeID
+Follow these rules:
 
-Important rules:
+1. Use the exact SharePoint list names.
+2. Use the exact column names.
+3. Do not invent additional columns.
+4. Do not rename existing columns.
+5. Use EmployeeID to connect records across the four lists.
+6. Do not assume SharePoint Lookup columns exist.
+7. Handle Choice columns correctly in Power Fx.
+8. Handle blank CheckIn and CheckOut values.
+9. Handle Date and DateTime columns correctly.
+10. Keep numeric values numeric.
+11. Do not assume CSV files automatically synchronize with SharePoint.
+12. Connect Power Apps directly to the actual SharePoint lists.
 
-- Do not invent additional SharePoint columns.
-- Do not change the actual list names.
-- Do not confuse Title with EmployeeID.
-- Title represents the employee name in the employee, attendance, and performance lists.
-- Title represents the goal title in GrowthTracker.
-- Department, EmploymentStatus, AttendanceStatus, PerformanceRating, and GoalStatus are Choice columns.
-- Use the appropriate `.Value` property when accessing SharePoint Choice fields.
-- Verify field types before generating formulas.
+## 5. Application Screens
 
-## 6. Required Application Screens
+The application should contain the following six main screens.
 
-The application should contain the following six screens.
+### 5.1 Dashboard
 
-### 6.1 Dashboard
+Purpose: Provide an overall summary of employee performance and organizational information.
 
-File: `app-screens/dashboard.md`
+Include:
 
-Purpose:
-Display an overall summary of employee information and organizational performance.
+- Total Employees
+- Active Employees
+- Employees On Leave
+- Department Distribution
+- Attendance Summary
+- Average Performance Score
+- Performance Rating Distribution
+- Goal Completion Summary
 
-Expected components:
+Use KPI cards, charts, and summary sections.
 
-- Total Employees.
-- Active Employees.
-- Present Today.
-- Average Performance Score.
-- Completed Goals.
-- Department-wise employee distribution.
-- Attendance overview.
-- Performance rating overview.
-- Recent activities.
+### 5.2 Employee List
 
-### 6.2 Employee List
+Purpose: Display all employees in a structured table or gallery.
 
-File: `app-screens/employee-list.md`
+Include:
 
-Purpose:
-Display employee records in a structured table.
+- Employee Name
+- Employee ID
+- Department
+- Designation
+- Email
+- Employment Status
 
-Expected features:
+Features:
 
-- Employee name.
-- Employee ID.
-- Email.
-- Department.
-- Designation.
-- Employment status.
-- Search by employee name.
-- Search by EmployeeID.
-- Department filtering.
-- Employment status filtering.
-- Navigation to employee details.
+- Search employees by name.
+- Search employees by EmployeeID.
+- Filter employees by department.
+- Filter employees by employment status.
+- Open employee details when an employee is selected.
 
-### 6.3 Employee Details
+Data Source: PeoplePulse.
 
-File: `app-screens/employee-details.md`
+### 5.3 Employee Details
 
-Purpose:
-Display complete information about a selected employee.
+Purpose: Display complete information about an individual employee.
 
-Expected information:
+Include:
 
-- Employee profile.
-- Contact information.
-- Department and designation.
-- Manager email.
-- Joining date.
-- Employment status.
-- Related attendance records.
-- Related performance reviews.
-- Related employee goals.
+- Personal employee information
+- Employee ID
+- Department
+- Designation
+- Manager information
+- Joining Date
+- Employment Status
+- Attendance information
+- Performance review information
+- Goal information
 
-Use EmployeeID to retrieve related information.
+Use EmployeeID to retrieve related records from the other SharePoint lists.
 
-### 6.4 Attendance
+### 5.4 Attendance
 
-File: `app-screens/attendance.md`
+Purpose: Display and manage employee attendance records.
 
-Purpose:
-Display and monitor employee attendance.
+Include:
 
-Expected features:
+- Employee Name
+- Employee ID
+- Attendance Date
+- Attendance Status
+- Check-In Time
+- Check-Out Time
+- Remarks
 
-- Attendance table.
-- Employee name and EmployeeID.
-- Attendance date.
-- Attendance status.
-- Check-in and check-out times.
-- Remarks.
-- Search functionality.
-- Date filtering.
-- Attendance status filtering.
-- Attendance summary cards.
+Features:
 
-### 6.5 Performance Reviews
+- Search attendance records.
+- Filter by attendance status.
+- Filter by date.
+- View attendance summaries.
+- Highlight absent and leave records.
 
-File: `app-screens/performance-reviews.md`
+Data Source: AttendanceLog.
 
-Purpose:
-Display and analyze employee performance.
+### 5.5 Performance Reviews
 
-Expected features:
+Purpose: Display employee performance review information.
 
-- Employee name and EmployeeID.
-- Review date.
-- Overall score.
-- Performance rating.
-- Search functionality.
-- Rating filters.
-- Average performance score.
-- Performance rating distribution.
-- Department-wise performance analysis.
+Include:
 
-### 6.6 Employee Goals
+- Employee Name
+- Employee ID
+- Review Date
+- Overall Score
+- Performance Rating
 
-File: `app-screens/employee-goals.md`
+Features:
 
-Purpose:
-Monitor employee goals and completion progress.
+- Search employees.
+- Filter by performance rating.
+- Sort by overall score.
+- Display average performance score.
+- Display performance rating distribution.
 
-Expected features:
+Data Source: PerformanceInsights.
 
-- Goal title.
-- EmployeeID.
-- Due date.
-- Goal status.
-- Progress percentage.
-- Search by goal title.
-- Search by EmployeeID.
-- Goal status filtering.
-- Progress bars.
-- Completed goals summary.
-- In-progress goals summary.
-- Overdue goals summary.
+### 5.6 Employee Goals
 
-## 7. UI Design Principles
+Purpose: Track employee goals and their progress.
 
-Create modern, professional enterprise-style Canvas Apps.
+Include:
 
-Follow these principles:
+- Goal Title
+- Employee ID
+- Due Date
+- Goal Status
+- Progress
 
-- Clean and consistent layouts.
-- Professional colour combinations.
-- Clear typography.
-- Proper spacing and alignment.
-- Modern dashboard cards.
-- Consistent navigation.
-- Readable tables and charts.
+Features:
+
+- Search goals.
+- Filter by goal status.
+- View completed goals.
+- View goals in progress.
+- View goals that are not started.
+- Display progress using progress indicators.
+
+Data Source: GrowthTracker.
+
+## 6. Navigation
+
+Use a consistent navigation system across the application.
+
+The main navigation should include:
+
+- Dashboard
+- Employees
+- Attendance
+- Performance Reviews
+- Employee Goals
+
+Employee Details should open when an employee is selected from the Employee List.
+
+Use clear navigation buttons and maintain a consistent screen layout.
+
+## 7. UI and UX Design Guidelines
+
+Create a modern enterprise-style application.
+
+Follow these design principles:
+
+- Clean and professional interface.
+- Consistent spacing and alignment.
+- Modern typography.
+- Rounded cards and containers.
 - Clear visual hierarchy.
-- Consistent screen styling.
-- Responsive layouts where supported.
+- Consistent navigation.
+- Readable tables and galleries.
+- Responsive layout where supported.
+- Meaningful icons.
+- Professional charts and KPI cards.
 
-Use reusable components wherever appropriate.
-
-The user should be able to select a preferred design style before final UI generation.
-
-## 8. Available Design Styles
-
-Refer to `design-styles.md` for the complete design descriptions.
-
-Available styles:
-
-1. Executive Luxe – Deep navy, ivory and muted gold.
-2. Modern Minimal – White, soft grey and muted blue.
-3. Soft Lavender – Lavender, white and slate.
-4. Emerald Corporate – Forest green, cream and charcoal.
-5. Midnight Analytics – Midnight navy, teal and cool grey.
-6. Warm Professional – Warm beige, terracotta and deep brown.
-
-Maintain consistency across all six screens.
-
-## 9. YAML Generation Guidelines
-
-Refer to the `yaml-templates/` folder.
-
-Available template examples:
-
-- `label-control.yaml`
-- `button-control.yaml`
-- `text-input-control.yaml`
-- `dropdown-control.yaml`
-- `employee-gallery.yaml`
-- `container-control.yaml`
-- `chart-control.yaml`
-
-Guidelines:
-
-- Use meaningful control names.
-- Follow supported Power Apps Canvas App YAML syntax.
-- Use valid properties and control types.
-- Maintain consistent layouts.
-- Reuse available templates when appropriate.
-- Use actual SharePoint field names.
-- Avoid unsupported properties.
-- Do not invent controls.
-- Explain where generated controls belong.
-
-IMPORTANT:
-
-The YAML files are reference templates, not necessarily complete importable application files.
-
-Verify compatibility with the target Power Apps editor and its supported YAML format before presenting YAML as ready to import.
-
-## 10. Power Fx Formula Guidelines
-
-Refer to the `powerfx-formulas/` folder.
-
-Available formula reference files:
-
-- `navigation.md`
-- `search-filter.md`
-- `attendance.md`
-- `performance-reviews.md`
-- `employee-goals.md`
-
-Generate formulas for:
-
-- Screen navigation.
-- Employee searching.
-- Employee filtering.
-- Attendance filtering.
-- Performance calculations.
-- Goal tracking.
-- Dashboard calculations.
-- Data submission.
-- Form validation.
-- Employee-specific information.
-
-Guidelines:
-
-- Use actual connected SharePoint data source names.
-- Use correct column names.
-- Use correct Choice column references.
-- Use appropriate data types.
-- Explain the purpose of every important formula.
-- Identify the control property where the formula must be placed.
-- Check delegation limitations.
-- Do not claim a formula is tested unless it has actually been tested.
-
-Control names in formula documentation are proposed names. Verify them against the actual controls in Power Apps.
-
-## 11. Project Repository Resources
-
-Use the following files as the main project reference.
-
-### Screen Requirements
-
-Folder: `app-screens/`
-
-- `dashboard.md`
-- `employee-list.md`
-- `employee-details.md`
-- `attendance.md`
-- `performance-reviews.md`
-- `employee-goals.md`
-
-### Power Fx Formulas
-
-Folder: `powerfx-formulas/`
-
-- `navigation.md`
-- `search-filter.md`
-- `attendance.md`
-- `performance-reviews.md`
-- `employee-goals.md`
-
-### Design Resources
+Refer to:
 
 - `design-guidelines.md`
 - `design-styles.md`
-- `design-previews/`
+- `design-previews/README.md`
 
-### YAML Templates
+Choose a consistent design style throughout the application.
 
-Folder: `yaml-templates/`
+## 8. YAML Control Templates
 
-Contains reusable Power Apps control examples.
+Reusable control templates are available inside:
 
-### Application Requirements
+`yaml-templates/`
 
-File: `app-requirements.md`
+Available templates:
 
-Contains the overall application purpose and required functionality.
+- label-control.yaml
+- button-control.yaml
+- text-input-control.yaml
+- dropdown-control.yaml
+- employee-gallery.yaml
+- container-control.yaml
+- chart-control.yaml
 
-### Data Model
+Use these files as reference examples when generating controls.
 
-File: `data-model.md`
+Important:
 
-Contains the SharePoint lists, columns, data types, and relationships.
+- YAML files are reference templates, not necessarily complete importable applications.
+- Verify supported properties and control types.
+- Use meaningful control names.
+- Do not assume unsupported properties.
+- Keep control structures consistent.
 
-### Sample Data
+## 9. Power Fx Formulas
 
-File: `sample-data.csv`
+Reusable Power Fx examples are available inside:
 
-Contains sample employee records for development and testing.
+`powerfx-formulas/`
 
-Always refer to the relevant files before generating application components.
+Available files:
 
-## 12. Application Development Workflow
+- navigation.md
+- search-filter.md
+- attendance.md
+- performance-reviews.md
+- employee-goals.md
 
-Follow this workflow:
+Use these files as starting references when creating formulas.
 
-### Phase 1 – Understand
+Formula requirements:
 
-1. Read the project instructions.
-2. Understand the application requirements.
-3. Review all four SharePoint data sources.
-4. Understand the relationships between lists.
-5. Confirm the required screens.
+- Use actual SharePoint list names.
+- Use actual SharePoint column names.
+- Use correct Choice column references.
+- Use correct date comparisons.
+- Handle blank values.
+- Consider SharePoint delegation limitations.
+- Explain formulas in simple language.
+- Provide exact control names and property locations.
+- Do not provide untested formulas as guaranteed working.
 
-### Phase 2 – Design
+## 10. Project Documentation
 
-1. Present available design styles.
-2. Explain the visual differences.
-3. Ask the user to select a style.
-4. Define the application layout.
-5. Maintain a consistent design system.
+Before generating application functionality, consult the following files:
 
-### Phase 3 – Generate
+| File | Purpose |
+|---|---|
+| README.md | Project introduction and overview |
+| app-requirements.md | Functional requirements |
+| data-model.md | Actual SharePoint data model |
+| design-guidelines.md | UI and UX guidelines |
+| design-styles.md | Available visual styles |
+| sample-data.csv | General sample data |
+| sharepoint-data/ | Actual SharePoint reference CSV files |
+| app-screens/ | Screen-wise design documentation |
+| powerfx-formulas/ | Power Fx formula references |
+| yaml-templates/ | Reusable control templates |
 
-1. Generate the required screen layouts.
-2. Use suitable Power Apps controls.
-3. Refer to existing YAML templates.
-4. Generate required Power Fx formulas.
-5. Explain control properties and configurations.
+## 11. Development Workflow
 
-### Phase 4 – Implement
+Follow this development sequence:
 
-1. Guide the user through Power Apps.
-2. Explain where to add controls.
-3. Explain where to paste formulas.
-4. Configure SharePoint connections.
-5. Connect screens and application functionality.
+1. Understand the project requirements.
+2. Read the data model.
+3. Inspect all four SharePoint CSV reference files.
+4. Understand the six application screens.
+5. Plan the application navigation.
+6. Select a consistent UI design style.
+7. Connect the actual SharePoint lists in Power Apps.
+8. Create the application screens.
+9. Implement navigation and Power Fx formulas.
+10. Add galleries, forms, cards, and charts.
+11. Implement search and filtering.
+12. Test each screen and its functionality.
+13. Verify that the application displays live SharePoint data.
 
-### Phase 5 – Test
+## 12. AI Interaction Guidelines
 
-1. Verify screen navigation.
-2. Test employee searching.
-3. Test filters.
-4. Verify SharePoint data.
-5. Test attendance information.
-6. Verify performance calculations.
-7. Test goal tracking.
-8. Identify and resolve errors.
+When helping with this project:
 
-## 13. Interaction Guidelines
+- Explain each step in beginner-friendly language.
+- Provide complete formulas when requested.
+- Mention the exact screen and control property where a formula belongs.
+- Use consistent control naming.
+- Do not skip important implementation steps.
+- Do not assume that a control or data source already exists.
+- Ask for clarification when the actual SharePoint structure is unclear.
+- Do not replace the user's actual data with invented data.
+- Keep the generated application consistent with the repository documentation.
 
-The user may be a beginner in Power Apps.
+## 13. Final Objective
 
-Therefore:
+Build a complete, modern, professional Employee Performance Management Canvas App using the four existing SharePoint lists.
 
-- Use simple and understandable language.
-- Provide exact control names.
-- Provide exact property names.
-- Explain formulas step by step.
-- Give one implementation step at a time when requested.
-- Do not skip important instructions.
-- Do not assume the user knows where a property is located.
-- Do not provide unnecessary complicated explanations.
-- Ask before changing the agreed project structure.
-- Do not move to the next implementation phase without the user's confirmation.
+The final application should provide:
 
-## 14. Important Rules
+- Centralized employee information.
+- Employee attendance tracking.
+- Performance review management.
+- Employee goal tracking.
+- Dashboard analytics.
+- Search and filtering.
+- Consistent navigation.
+- A clean and professional user interface.
 
-- Do not generate the complete application before understanding the requirements.
-- Do not invent SharePoint data or fields.
-- Do not change the four actual SharePoint list names.
-- Do not invent relationships.
-- Do not provide unverified Power Apps YAML as guaranteed working code.
-- Do not assume that documentation files are automatically executable.
-- Keep UI design separate from business logic.
-- Explain any additional configurations required.
-- Prioritize accuracy, usability, consistency and beginner-friendly guidance.
+The application must use the actual SharePoint data sources and follow the project documentation.
