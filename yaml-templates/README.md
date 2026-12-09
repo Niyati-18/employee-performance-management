@@ -1,55 +1,40 @@
-# Power Apps YAML Templates
+# YAML Control Templates
 
-This folder contains reusable YAML code resources for building the Employee Performance Management application in Microsoft Power Apps Canvas Apps.
+This folder contains reusable YAML examples for common Power Apps controls used in the Employee Performance Management application.
 
-The templates will follow the original design styles defined in `design-styles.md`.
+## Available Templates
 
-## Planned YAML Components
+| File | Purpose |
+|---|---|
+| label-control.yaml | Displays text such as employee names and headings. |
+| button-control.yaml | Provides buttons for actions such as navigation and submission. |
+| text-input-control.yaml | Accepts user input such as employee details and search text. |
+| dropdown-control.yaml | Allows users to select values from a list. |
+| employee-gallery.yaml | Displays employee records in a gallery layout. |
+| container-control.yaml | Organizes controls into structured sections. |
+| chart-control.yaml | Provides an example configuration for displaying charts. |
 
-### 1. Navigation
-- Modern sidebar navigation
-- Active screen indicators
-- Navigation icons
-- Screen switching
+## How to Use These Templates
 
-### 2. Dashboard
-- Dashboard layout
-- KPI summary cards
-- Performance analytics sections
-- Department-wise performance summaries
-- Employee highlights
+1. Open the YAML file for the control you want to understand.
+2. Review its properties and configuration.
+3. Use the example as a reference while creating the corresponding control in Power Apps.
+4. Adjust the properties according to your screen layout and data sources.
 
-### 3. Employee Management
-- Employee data table
-- Search and filter controls
-- Employee information display
-- Employee detail sections
+## Important Notes
 
-### 4. Performance Management
-- Performance score cards
-- Review forms
-- Goal progress indicators
-- Performance history sections
+- These YAML files are reference examples, not a complete importable Power Apps application.
+- Control names and properties may need to be adjusted according to the Power Apps editor.
+- Connect the required SharePoint lists before configuring data-bound controls.
+- Update formulas and control properties to match your actual application.
 
-### 5. Reusable UI Components
-- Buttons
-- Labels
-- Input fields
-- Dropdowns
-- Status indicators
-- Progress bars
+## Application Data Sources
 
-## Technical Guidelines
+The application uses four SharePoint lists:
 
-1. Use Power Apps Canvas App-compatible YAML syntax.
-2. Verify control properties and supported values before generating templates.
-3. Keep reusable components organised and clearly documented.
-4. Use consistent naming conventions.
-5. Keep the UI separate from business logic where appropriate.
-6. Do not invent unsupported Power Apps controls or properties.
-7. Test YAML snippets in Power Apps Studio before marking them as ready to use.
-8. Do not assume that a YAML snippet automatically connects to SharePoint data.
+- PeoplePulse
+- AttendanceLog
+- PerformanceInsights
+- GrowthTracker
 
-## Important
-
-These resources are intended to help generate professional and functional Power Apps interfaces. Visual appearance, data connections and application functionality must be validated separately.
+Refer to the `data-model.md` file in the root folder for the list columns and data structure.
