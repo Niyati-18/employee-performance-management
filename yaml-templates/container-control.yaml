@@ -1,14 +1,18 @@
-# Verified Power Apps Vertical Container
+# Container Control Template
+# Purpose: Organize related controls into a structured section.
 
-- conDashboard:
-    Control: GroupContainer@1.5.0
-    Variant: AutoLayout
+- conEmployeeDetails:
+    Control: GroupContainer
+    Variant: ManualLayout
     Properties:
-      LayoutAlignItems: =LayoutAlignItems.Center
-      LayoutDirection: =LayoutDirection.Vertical
-      PaddingBottom: =8
-      PaddingLeft: =8
-      PaddingRight: =8
-      PaddingTop: =8
-      X: =140
-      Y: =140
+      Width: =Parent.Width - 40
+      Height: =250
+      X: =20
+      Y: =20
+      Fill: =RGBA(245, 247, 250, 1)
+      BorderColor: =RGBA(220, 220, 220, 1)
+      BorderThickness: =1
+      PaddingLeft: =15
+      PaddingRight: =15
+      PaddingTop: =15
+      PaddingBottom: =15
