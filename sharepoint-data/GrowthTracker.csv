@@ -1,0 +1,12 @@
+
+Title,EmployeeID,DueDate,GoalStatus,Progress
+Complete API Development,EMP001,2027-01-15,In Progress,60
+Complete Recruitment Training,EMP002,2027-01-20,Completed,100
+Improve Financial Reporting,EMP003,2027-02-10,Not Started,0
+Launch Social Media Campaign,EMP004,2027-01-25,In Progress,45
+Build Data Pipeline,EMP005,2027-02-15,In Progress,70
+Complete HR Policy Review,EMP006,2027-01-30,In Progress,35
+Prepare Quarterly Budget,EMP007,2027-02-05,Completed,100
+Develop Content Calendar,EMP008,2027-01-18,In Progress,55
+Complete QA Test Cases,EMP009,2027-02-20,Not Started,0
+Prepare Financial Analysis,EMP010,2027-01-28,Completed,100
