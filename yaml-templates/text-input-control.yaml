@@ -1,11 +1,15 @@
-# Verified Power Apps Text Input Control
+# Text Input Control Template
+# Purpose: Accept text entered by the user.
 
-- txtEmployeeSearch:
-    Control: Classic/TextInput@2.3.2
+- TextInput1:
+    Control: TextInput
     Properties:
-      BorderColor: =RGBA(0, 18, 107, 1)
-      Font: =Font.'Open Sans'
-      HoverBorderColor: =RGBA(0, 18, 107, 1)
-      HoverFill: =RGBA(186, 202, 226, 1)
-      X: =80
-      Y: =80
+      HintText: ="Enter employee name"
+      Default: =""
+      Width: =250
+      Height: =40
+      X: =20
+      Y: =20
+      Size: =14
+      Color: =RGBA(40, 40, 40, 1)
+      BorderColor: =RGBA(180, 180, 180, 1)
