@@ -1,37 +1,25 @@
-# Employee Performance Management – Design Previews
+# Design Previews
 
-This folder contains visual previews of the original UI design concepts created for the Employee Performance Management application.
+This folder is reserved for visual previews of the Employee Performance Management application.
 
-The purpose of these previews is to help users understand and compare the available design styles before selecting one for their Power Apps Canvas App.
+## Planned Screen Previews
 
-## Available Design Styles
+The following screens are included in the application design:
 
-### 1. Executive Luxe
-Premium design using deep navy, ivory and muted gold.
+1. Dashboard – Overview of employee statistics and performance.
+2. Employee List – Displays employee records with search and filtering.
+3. Employee Details – Shows individual employee information.
+4. Attendance – Displays attendance records and status.
+5. Performance Reviews – Shows employee performance scores and ratings.
+6. Employee Goals – Tracks employee goals and completion progress.
 
-### 2. Modern Minimal
-Clean and simple design using white, soft grey and muted blue.
+## Design Reference
 
-### 3. Soft Lavender
-Contemporary design using lavender, white and slate.
+The visual design follows the guidelines described in:
 
-### 4. Emerald Corporate
-Professional design using forest green, cream and charcoal.
+- `design-guidelines.md`
+- `design-styles.md`
 
-### 5. Midnight Analytics
-Dark, sophisticated design using midnight navy, teal and cool grey.
+## Important Note
 
-### 6. Warm Professional
-Welcoming design using warm beige, terracotta and deep brown.
-
-## Preview Guidelines
-
-- Each design should have a distinct visual identity.
-- Previews should demonstrate the Employee Performance Management dashboard.
-- Designs should look professional and suitable for an enterprise application.
-- The previews are visual references, not functional Power Apps screens.
-- The final Power Apps UI must be generated using supported Power Apps controls and YAML formats.
-
-## Future Assets
-
-Individual preview images for each design style will be stored in this folder.
+This folder currently contains documentation only. Actual screenshots or exported screen previews can be added here as the Power Apps application is developed.
