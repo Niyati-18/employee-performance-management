@@ -3,274 +3,195 @@
 
 ## 1. Overview
 
-The Employee Performance Management application uses four Microsoft SharePoint lists as its primary data sources.
+This document describes the actual SharePoint data structure used in the Employee Performance Management application.
 
-The four lists are:
+The application uses four SharePoint lists:
 
-1. PeoplePulse – Employee Records
-2. AttendanceLog – Attendance Records
-3. PerformanceInsights – Performance Reviews
-4. GrowthTracker – Employee Goals
+1. PeoplePulse
+2. AttendanceLog
+3. PerformanceInsights
+4. GrowthTracker
 
-All four lists are logically connected using EmployeeID.
+The exact column names, data types, choice values, and sample records are documented in the CSV files inside the `sharepoint-data/` folder.
 
----
+AI tools must refer to these CSV files before generating Power Apps formulas, galleries, filters, dashboards, or other application features.
 
-## 2. SharePoint List: PeoplePulse
+## 2. SharePoint Data Sources
 
-### Purpose
-Stores employee personal, professional, and employment information.
+### 2.1 PeoplePulse
 
-### Columns
+**Purpose:** Stores employee information.
+
+**CSV Reference:** `sharepoint-data/PeoplePulse.csv`
 
 | Column Name | Data Type | Description |
 |---|---|---|
 | Title | Single line of text | Employee full name |
-| EmployeeID | Single line of text | Unique employee ID |
+| EmployeeID | Single line of text | Unique employee identifier |
 | Email | Single line of text | Employee email address |
 | Department | Choice | Employee department |
 | Designation | Single line of text | Employee job designation |
-| ManagerEmail | Single line of text | Reporting manager email |
-| JoiningDate | Date and Time | Employee joining date, displayed as date only |
+| ManagerEmail | Single line of text | Reporting manager's email |
+| JoiningDate | Date and Time (Date only) | Employee joining date |
 | EmploymentStatus | Choice | Current employment status |
 
-### Department Choices
+**Department choices:**
 - IT
 - HR
 - Finance
 - Marketing
 
-### Employment Status Choices
+**EmploymentStatus choices:**
 - Active
 - Inactive
 - On Leave
 
-### Employee ID Format
-EMP001 to EMP010
+**Total sample records:** 10 employees.
 
----
+### 2.2 AttendanceLog
 
-## 3. SharePoint List: AttendanceLog
+**Purpose:** Stores employee attendance information.
 
-### Purpose
-Stores daily attendance information for employees.
-
-### Columns
+**CSV Reference:** `sharepoint-data/AttendanceLog.csv`
 
 | Column Name | Data Type | Description |
 |---|---|---|
 | Title | Single line of text | Employee full name |
-| EmployeeID | Single line of text | Employee ID |
-| AttendanceDate | Date and Time | Attendance date, displayed as date only |
+| EmployeeID | Single line of text | Employee identifier |
+| AttendanceDate | Date and Time (Date only) | Attendance date |
 | AttendanceStatus | Choice | Daily attendance status |
 | CheckIn | Date and Time | Employee check-in date and time |
 | CheckOut | Date and Time | Employee check-out date and time |
-| Remarks | Multiple lines of text | Additional attendance information |
+| Remarks | Multiple lines of text | Attendance notes |
 
-### Attendance Status Choices
+**AttendanceStatus choices:**
 - Present
 - Absent
 - Half Day
 - Work From Home
 - Leave
 
-### Important Rules
-- Attendance records are associated with employees through EmployeeID.
-- CheckIn and CheckOut store date and time values.
-- Absent and Leave records may have empty CheckIn and CheckOut values.
-- AttendanceDate is displayed as date only.
+**Important rules:**
+- Employees who are Absent or on Leave may have blank CheckIn and CheckOut values.
+- Do not generate artificial check-in or check-out times for missing values.
+- AttendanceDate and EmployeeID should be used when identifying attendance records.
 
----
+**Total sample records:** 10 attendance records.
 
-## 4. SharePoint List: PerformanceInsights
+### 2.3 PerformanceInsights
 
-### Purpose
-Stores employee performance review information and evaluation scores.
+**Purpose:** Stores employee performance review information.
 
-### Columns
+**CSV Reference:** `sharepoint-data/PerformanceInsights.csv`
 
 | Column Name | Data Type | Description |
 |---|---|---|
 | Title | Single line of text | Employee full name |
-| EmployeeID | Single line of text | Employee ID |
-| ReviewDate | Date and Time | Performance review date, displayed as date only |
+| EmployeeID | Single line of text | Employee identifier |
+| ReviewDate | Date and Time (Date only) | Performance review date |
 | OverallScore | Number | Overall performance score |
-| PerformanceRating | Choice | Employee performance rating |
+| PerformanceRating | Choice | Performance rating |
 
-### Performance Rating Choices
+**PerformanceRating choices:**
 - Excellent
 - Good
 - Average
 - Needs Improvement
 
-### Score Range
-1 to 100
+**OverallScore:** Numeric score from 1 to 100.
 
-### Important Rules
-- OverallScore is a numeric column.
-- PerformanceRating is a SharePoint Choice column.
-- Performance records are associated with employees using EmployeeID.
-- Scores are used for performance summaries and charts.
+**Total sample records:** 10 performance review records.
 
----
+### 2.4 GrowthTracker
 
-## 5. SharePoint List: GrowthTracker
+**Purpose:** Stores employee goals and progress information.
 
-### Purpose
-Stores employee goals, deadlines, completion status, and progress.
-
-### Columns
+**CSV Reference:** `sharepoint-data/GrowthTracker.csv`
 
 | Column Name | Data Type | Description |
 |---|---|---|
 | Title | Single line of text | Goal title |
-| EmployeeID | Single line of text | Employee ID |
-| DueDate | Date and Time | Goal deadline, displayed as date only |
+| EmployeeID | Single line of text | Employee identifier |
+| DueDate | Date and Time (Date only) | Goal completion deadline |
 | GoalStatus | Choice | Current goal status |
 | Progress | Number | Goal completion percentage |
 
-### Goal Status Choices
+**GoalStatus choices:**
 - Not Started
 - In Progress
 - Completed
 - Overdue
 
-### Progress Range
-0 to 100
+**Progress:** Numeric value from 0 to 100.
 
-### Important Rules
-- Progress is stored as a number.
-- GoalStatus is a SharePoint Choice column.
-- Each goal is associated with an employee using EmployeeID.
-- Completed goals normally have 100% progress.
+**Total sample records:** 10 employee goal records.
 
----
+## 3. Relationships Between SharePoint Lists
 
-## 6. Relationships Between SharePoint Lists
+The four SharePoint lists are connected logically using the `EmployeeID` column.
 
-The lists are logically connected through EmployeeID.
+| Main List | Related List | Relationship |
+|---|---|---|
+| PeoplePulse | AttendanceLog | EmployeeID |
+| PeoplePulse | PerformanceInsights | EmployeeID |
+| PeoplePulse | GrowthTracker | EmployeeID |
 
-### Relationship Structure
+For example, employee `EMP001` can have related records in all three other lists.
 
-PeoplePulse.EmployeeID
-    |
-    |---- AttendanceLog.EmployeeID
-    |
-    |---- PerformanceInsights.EmployeeID
-    |
-    |---- GrowthTracker.EmployeeID
+**Important:** These are logical relationships using matching EmployeeID values. They do not require SharePoint Lookup columns.
 
-### Relationship Explanation
+Use EmployeeID rather than employee names when matching records across lists.
 
-PeoplePulse is the main employee information list.
+## 4. Dashboard Data Mapping
 
-AttendanceLog stores attendance records for employees.
+The application dashboard can use the following data:
 
-PerformanceInsights stores performance review records for employees.
-
-GrowthTracker stores goals assigned to employees.
-
-EmployeeID is used to identify the same employee across all four lists.
-
-IMPORTANT:
-These are logical relationships. They are not SharePoint Lookup columns. Use EmployeeID for filtering and matching records.
-
----
-
-## 7. Power Apps Data Source Mapping
-
-Use these exact SharePoint list names when connecting data sources in Power Apps.
-
-| SharePoint List | Power Apps Data Source |
-|---|---|
-| PeoplePulse | PeoplePulse |
-| AttendanceLog | AttendanceLog |
-| PerformanceInsights | PerformanceInsights |
-| GrowthTracker | GrowthTracker |
-
-### Choice Column Handling
-
-The following columns are SharePoint Choice columns:
-
-- PeoplePulse.Department
-- PeoplePulse.EmploymentStatus
-- AttendanceLog.AttendanceStatus
-- PerformanceInsights.PerformanceRating
-- GrowthTracker.GoalStatus
-
-Use the appropriate Choice value when displaying or comparing these fields in Power Fx.
-
-Example:
-
-```powerfx
-ThisItem.Department.Value
-```
-
-### Number Columns
-
-- PerformanceInsights.OverallScore
-- GrowthTracker.Progress
-
-These columns contain numeric values.
-
-### Date and Time Columns
-
-- PeoplePulse.JoiningDate
-- AttendanceLog.AttendanceDate
-- AttendanceLog.CheckIn
-- AttendanceLog.CheckOut
-- PerformanceInsights.ReviewDate
-- GrowthTracker.DueDate
-
-Check the actual date and time settings when creating formulas.
-
----
-
-## 8. Dashboard Data Mapping
-
-The Dashboard uses information from all four lists.
-
-| Dashboard Component | Data Source |
+| Dashboard Component | SharePoint Data Source |
 |---|---|
 | Total Employees | PeoplePulse |
 | Active Employees | PeoplePulse |
+| Employees On Leave | PeoplePulse |
 | Department Distribution | PeoplePulse |
-| Present Today | AttendanceLog |
 | Attendance Summary | AttendanceLog |
+| Attendance Status Distribution | AttendanceLog |
 | Average Performance Score | PerformanceInsights |
 | Performance Rating Distribution | PerformanceInsights |
 | Total Goals | GrowthTracker |
 | Completed Goals | GrowthTracker |
+| Goals In Progress | GrowthTracker |
 | Goal Progress | GrowthTracker |
 
----
+Dashboard calculations must use the actual SharePoint column names and appropriate filters.
 
-## 9. Data Integrity Rules
+## 5. Data Handling Rules
 
-1. Use EMP001 to EMP010 for the existing employee records.
-2. Keep EmployeeID consistent across all related lists.
-3. Do not change the actual SharePoint list names.
-4. Do not rename existing SharePoint columns.
-5. Do not treat Choice columns as plain text without checking their structure.
-6. Do not treat Number columns as text.
-7. Do not assume that every employee has an attendance, review, or goal record.
-8. Handle empty and missing values appropriately.
-9. Do not invent additional SharePoint fields.
-10. Verify data types before generating Power Fx formulas.
+1. Use the exact SharePoint list names and column names documented here.
+2. Do not create imaginary columns or change existing column names.
+3. Use EmployeeID to connect employee records across lists.
+4. Respect SharePoint Choice column values.
+5. Handle blank CheckIn and CheckOut values safely.
+6. Handle dates and date-time fields using their correct data types.
+7. Keep Progress and OverallScore as numeric values.
+8. Do not treat CSV files as live SharePoint connections.
+9. The CSV files are reference copies of the SharePoint data for AI understanding.
+10. Power Apps must connect directly to the actual SharePoint lists to read and update live records.
 
----
+## 6. Repository Data References
 
-## 10. Development Notes
+The following files contain the reference records:
 
-This data model is the central reference for the Employee Performance Management application.
+```text
+sharepoint-data/
+├── PeoplePulse.csv
+├── AttendanceLog.csv
+├── PerformanceInsights.csv
+└── GrowthTracker.csv
+```
 
-Before generating screens, formulas, charts, or YAML:
+Whenever an AI tool generates application functionality, it must consult the relevant CSV file and this data model to maintain consistency with the actual SharePoint structure.
 
-- Read this file.
-- Check the exact SharePoint list names.
-- Check the exact column names.
-- Verify the column data types.
-- Follow the EmployeeID relationships.
-- Use the correct data source for each screen.
+## 7. Important Note
 
-All application components must follow this data model.
+The records in the CSV files are reference data. They do not automatically synchronize with SharePoint.
+
+Any live data retrieval, modification, creation, or deletion must happen through the connected SharePoint data sources in Microsoft Power Apps.
