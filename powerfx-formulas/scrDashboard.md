@@ -1,1598 +1,1604 @@
 - rectSidebar:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =0
-      Y: =0
-      Width: =240
-      Height: =768
       Fill: =varNavy
+      Height: =768
+      Width: =240
 - lblAppName:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="PeoplePulse"
-      X: =24
-      Y: =24
-      Width: =192
+      Color: =Color.White
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
       Height: =36
       Size: =22
-      Color: =Color.White
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
+      Text: ="PeoplePulse"
+      Width: =192
+      X: =24
+      Y: =24
 - lblAppTag:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Employee Performance"
+      Color: =varGrey
+      Font: =Font.'Segoe UI'
+      Height: =24
+      Size: =11
+      Text: ="Employee Performance"
+      Width: =192
       X: =24
       Y: =58
-      Width: =192
-      Height: =24
-      Size: =11
-      Color: =varGrey
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
 - lblUserName:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
+      Color: =Color.White
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =24
       Text: =User().FullName
+      Width: =192
       X: =24
       Y: =690
-      Width: =192
-      Height: =24
-      Size: =13
-      Color: =Color.White
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
 - lblUserEmail:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
+      Color: =varGrey
+      Font: =Font.'Segoe UI'
+      Height: =26
+      Size: =10
       Text: =User().Email
+      Width: =216
       X: =24
       Y: =714
-      Width: =192
-      Height: =22
-      Size: =10
-      Color: =varGrey
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
 - btnNavDashboard:
-    Control: Classic/Button
+    Control: Classic/Button@2.2.0
     Properties:
-      Text: |-
-        ="Dashboard"
-      X: =16
-      Y: =110
-      Width: =208
-      Height: =44
-      Fill: |-
-        =If(App.ActiveScreen = scrDashboard, varIndigo, Color.Transparent)
-      Color: =Color.White
-      Size: =14
-      Font: |-
-        =Font.'Segoe UI'
-      BorderThickness: =0
       BorderColor: =Color.Transparent
-      HoverFill: |-
-        =RGBA(255, 255, 255, 0.1)
-      PressedFill: |-
-        =RGBA(255, 255, 255, 0.2)
-      OnSelect: |-
-        =Navigate(scrDashboard, ScreenTransition.Fade)
-      RadiusTopLeft: =8
-      RadiusTopRight: =8
+      BorderThickness: =0
+      Color: =Color.White
+      Fill: =If(App.ActiveScreen = scrDashboard, varIndigo, Color.Transparent)
+      Font: =Font.'Segoe UI'
+      Height: =44
+      HoverFill: =RGBA(255, 255, 255, 0.1)
+      OnSelect: =Navigate(scrDashboard, ScreenTransition.Fade)
+      PressedFill: =RGBA(255, 255, 255, 0.2)
       RadiusBottomLeft: =8
       RadiusBottomRight: =8
+      RadiusTopLeft: =8
+      RadiusTopRight: =8
+      Size: =14
+      Text: ="Dashboard"
+      Width: =208
+      X: =16
+      Y: =110
 - btnNavEmployees:
-    Control: Classic/Button
+    Control: Classic/Button@2.2.0
     Properties:
-      Text: |-
-        ="Employees"
+      BorderColor: =Color.Transparent
+      BorderThickness: =0
+      Color: =Color.White
+      Fill: =If(App.ActiveScreen = scrEmployeeList, varIndigo, Color.Transparent)
+      Font: =Font.'Segoe UI'
+      Height: =44
+      HoverFill: =RGBA(255, 255, 255, 0.1)
+      OnSelect: =Navigate(scrEmployeeList, ScreenTransition.Fade)
+      PressedFill: =RGBA(255, 255, 255, 0.2)
+      RadiusBottomLeft: =8
+      RadiusBottomRight: =8
+      RadiusTopLeft: =8
+      RadiusTopRight: =8
+      Size: =14
+      Text: ="Employees"
+      Width: =208
       X: =16
       Y: =162
-      Width: =208
-      Height: =44
-      Fill: |-
-        =If(App.ActiveScreen = scrEmployeeList, varIndigo, Color.Transparent)
-      Color: =Color.White
-      Size: =14
-      Font: |-
-        =Font.'Segoe UI'
-      BorderThickness: =0
+- btnNavDetails:
+    Control: Classic/Button@2.2.0
+    Properties:
       BorderColor: =Color.Transparent
-      HoverFill: |-
-        =RGBA(255, 255, 255, 0.1)
-      PressedFill: |-
-        =RGBA(255, 255, 255, 0.2)
-      OnSelect: |-
-        =Navigate(scrEmployeeList, ScreenTransition.Fade)
-      RadiusTopLeft: =8
-      RadiusTopRight: =8
+      BorderThickness: =0
+      Color: =Color.White
+      Fill: =If(App.ActiveScreen = scrEmployeeDetails, varIndigo, Color.Transparent)
+      Font: =Font.'Segoe UI'
+      Height: =44
+      HoverFill: =RGBA(255, 255, 255, 0.1)
+      OnSelect: =If(IsBlank(varSelectedEmployee), Set(varSelectedEmployee, First(PeoplePulse))); Navigate(scrEmployeeDetails, ScreenTransition.Fade)
+      PressedFill: =RGBA(255, 255, 255, 0.2)
       RadiusBottomLeft: =8
       RadiusBottomRight: =8
-- btnNavDetails:
-    Control: Classic/Button
-    Properties:
-      Text: |-
-        ="Employee Details"
+      RadiusTopLeft: =8
+      RadiusTopRight: =8
+      Size: =14
+      Text: ="Employee Details"
+      Width: =208
       X: =16
       Y: =214
-      Width: =208
-      Height: =44
-      Fill: |-
-        =If(App.ActiveScreen = scrEmployeeDetails, varIndigo, Color.Transparent)
-      Color: =Color.White
-      Size: =14
-      Font: |-
-        =Font.'Segoe UI'
-      BorderThickness: =0
+- btnNavAttendance:
+    Control: Classic/Button@2.2.0
+    Properties:
       BorderColor: =Color.Transparent
-      HoverFill: |-
-        =RGBA(255, 255, 255, 0.1)
-      PressedFill: |-
-        =RGBA(255, 255, 255, 0.2)
-      OnSelect: |-
-        =If(IsBlank(varSelectedEmployee), Set(varSelectedEmployee, First(PeoplePulse))); Navigate(scrEmployeeDetails, ScreenTransition.Fade)
-      RadiusTopLeft: =8
-      RadiusTopRight: =8
+      BorderThickness: =0
+      Color: =Color.White
+      Fill: =If(App.ActiveScreen = scrAttendance, varIndigo, Color.Transparent)
+      Font: =Font.'Segoe UI'
+      Height: =44
+      HoverFill: =RGBA(255, 255, 255, 0.1)
+      OnSelect: =Navigate(scrAttendance, ScreenTransition.Fade)
+      PressedFill: =RGBA(255, 255, 255, 0.2)
       RadiusBottomLeft: =8
       RadiusBottomRight: =8
-- btnNavAttendance:
-    Control: Classic/Button
-    Properties:
-      Text: |-
-        ="Attendance"
+      RadiusTopLeft: =8
+      RadiusTopRight: =8
+      Size: =14
+      Text: ="Attendance"
+      Width: =208
       X: =16
       Y: =266
-      Width: =208
-      Height: =44
-      Fill: |-
-        =If(App.ActiveScreen = scrAttendance, varIndigo, Color.Transparent)
-      Color: =Color.White
-      Size: =14
-      Font: |-
-        =Font.'Segoe UI'
-      BorderThickness: =0
+- btnNavPerformance:
+    Control: Classic/Button@2.2.0
+    Properties:
       BorderColor: =Color.Transparent
-      HoverFill: |-
-        =RGBA(255, 255, 255, 0.1)
-      PressedFill: |-
-        =RGBA(255, 255, 255, 0.2)
-      OnSelect: |-
-        =Navigate(scrAttendance, ScreenTransition.Fade)
-      RadiusTopLeft: =8
-      RadiusTopRight: =8
+      BorderThickness: =0
+      Color: =Color.White
+      Fill: =If(App.ActiveScreen = scrPerformanceReviews, varIndigo, Color.Transparent)
+      Font: =Font.'Segoe UI'
+      Height: =44
+      HoverFill: =RGBA(255, 255, 255, 0.1)
+      OnSelect: =Navigate(scrPerformanceReviews, ScreenTransition.Fade)
+      PressedFill: =RGBA(255, 255, 255, 0.2)
       RadiusBottomLeft: =8
       RadiusBottomRight: =8
-- btnNavPerformance:
-    Control: Classic/Button
-    Properties:
-      Text: |-
-        ="Performance Reviews"
+      RadiusTopLeft: =8
+      RadiusTopRight: =8
+      Size: =14
+      Text: ="Performance Reviews"
+      Width: =208
       X: =16
       Y: =318
-      Width: =208
-      Height: =44
-      Fill: |-
-        =If(App.ActiveScreen = scrPerformanceReviews, varIndigo, Color.Transparent)
-      Color: =Color.White
-      Size: =14
-      Font: |-
-        =Font.'Segoe UI'
-      BorderThickness: =0
+- btnNavGoals:
+    Control: Classic/Button@2.2.0
+    Properties:
       BorderColor: =Color.Transparent
-      HoverFill: |-
-        =RGBA(255, 255, 255, 0.1)
-      PressedFill: |-
-        =RGBA(255, 255, 255, 0.2)
-      OnSelect: |-
-        =Navigate(scrPerformanceReviews, ScreenTransition.Fade)
-      RadiusTopLeft: =8
-      RadiusTopRight: =8
+      BorderThickness: =0
+      Color: =Color.White
+      Fill: =If(App.ActiveScreen = scrEmployeeGoals, varIndigo, Color.Transparent)
+      Font: =Font.'Segoe UI'
+      Height: =44
+      HoverFill: =RGBA(255, 255, 255, 0.1)
+      OnSelect: =Navigate(scrEmployeeGoals, ScreenTransition.Fade)
+      PressedFill: =RGBA(255, 255, 255, 0.2)
       RadiusBottomLeft: =8
       RadiusBottomRight: =8
-- btnNavGoals:
-    Control: Classic/Button
-    Properties:
-      Text: |-
-        ="Employee Goals"
+      RadiusTopLeft: =8
+      RadiusTopRight: =8
+      Size: =14
+      Text: ="Employee Goals"
+      Width: =208
       X: =16
       Y: =370
-      Width: =208
-      Height: =44
-      Fill: |-
-        =If(App.ActiveScreen = scrEmployeeGoals, varIndigo, Color.Transparent)
-      Color: =Color.White
-      Size: =14
-      Font: |-
-        =Font.'Segoe UI'
-      BorderThickness: =0
-      BorderColor: =Color.Transparent
-      HoverFill: |-
-        =RGBA(255, 255, 255, 0.1)
-      PressedFill: |-
-        =RGBA(255, 255, 255, 0.2)
-      OnSelect: |-
-        =Navigate(scrEmployeeGoals, ScreenTransition.Fade)
-      RadiusTopLeft: =8
-      RadiusTopRight: =8
-      RadiusBottomLeft: =8
-      RadiusBottomRight: =8
 - lblPageTitle:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Dashboard"
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Size: =28
+      Text: ="Dashboard"
+      Width: =600
       X: =272
       Y: =22
-      Width: =600
-      Height: =40
-      Size: =28
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
 - lblPageSubtitle:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
+      Color: =varMuted
+      Font: =Font.'Segoe UI'
+      Height: =26
       Text: |-
-        =If(IsBlank(User().FullName), "Welcome back! Here is your workforce overview.", "Welcome back, " & First(Split(User().FullName, " ")).Result & "! Here is your workforce overview.")
+        =If(
+            IsBlank(User().FullName),
+            "Welcome back! Here is your workforce overview.",
+            "Welcome back, " &
+            First(Split(User().FullName, " ")).Value &
+            "! Here is your workforce overview."
+        )
+      Width: =700
       X: =272
       Y: =62
-      Width: =700
-      Height: =26
-      Size: =13
-      Color: =varMuted
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
 - btnRefresh:
-    Control: Classic/Button
+    Control: Classic/Button@2.2.0
     Properties:
-      Text: |-
-        ="Refresh data"
-      X: =1186
-      Y: =28
-      Width: =150
-      Height: =40
-      Fill: =varIndigo
-      Color: =Color.White
-      Size: =13
-      Font: |-
-        =Font.'Segoe UI'
-      HoverFill: |-
-        =ColorFade(varIndigo, -0.15)
       BorderThickness: =0
+      Color: =Color.White
+      Fill: =varIndigo
+      Font: =Font.'Segoe UI'
+      HoverFill: =ColorFade(varIndigo, -0.15)
       OnSelect: =Refresh(PeoplePulse); Refresh(AttendanceLog); Refresh(PerformanceInsights); Refresh(GrowthTracker)
-      RadiusTopLeft: =8
-      RadiusTopRight: =8
       RadiusBottomLeft: =8
       RadiusBottomRight: =8
+      RadiusTopLeft: =8
+      RadiusTopRight: =8
+      Size: =13
+      Text: ="Refresh data"
+      Width: =150
+      X: =1186
+      Y: =28
 - rectKpi1:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =272
-      Y: =110
-      Width: =254
-      Height: =112
-      Fill: =varCard
       BorderColor: =varBorder
       BorderThickness: =1
+      Fill: =varCard
+      Height: =112
+      Width: =254
+      X: =272
+      Y: =110
 - rectKpi1Icon:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
+      Fill: =ColorFade(varIndigo, 0.85)
+      Height: =44
+      Width: =44
       X: =292
       Y: =130
-      Width: =44
-      Height: =44
-      Fill: |-
-        =ColorFade(varIndigo, 0.85)
 - icoKpi1:
-    Control: Classic/Icon
+    Control: Classic/Icon@2.5.0
     Properties:
+      Color: =varIndigo
+      Height: =24
       Icon: =Icon.People
+      Width: =24
       X: =302
       Y: =140
-      Width: =24
-      Height: =24
-      Color: =varIndigo
 - lblKpi1Title:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Total Employees"
-      X: =348
-      Y: =128
-      Width: =166
+      Color: =varMuted
+      Font: =Font.'Segoe UI'
       Height: =24
       Size: =12
-      Color: =varMuted
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-- lblKpi1Value:
-    Control: Label
-    Properties:
-      Text: =CountRows(PeoplePulse)
-      X: =348
-      Y: =150
+      Text: ="Total Employees"
       Width: =166
+      X: =348
+      Y: =128
+- lblKpi1Value:
+    Control: Label@2.5.1
+    Properties:
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
       Height: =44
       Size: =30
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
+      Text: =CountRows(PeoplePulse)
+      Width: =166
+      X: =348
+      Y: =150
 - lblKpi1Sub:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Records in PeoplePulse"
-      X: =292
-      Y: =190
-      Width: =222
+      Color: =varMuted
+      Font: =Font.'Segoe UI'
       Height: =22
       Size: =11
-      Color: =varMuted
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
+      Text: ="Records in PeoplePulse"
+      Width: =222
+      X: =292
+      Y: =190
 - rectKpi2:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
+      BorderColor: =varBorder
+      BorderThickness: =1
+      Fill: =varCard
+      Height: =112
+      Width: =254
       X: =542
       Y: =110
-      Width: =254
-      Height: =112
-      Fill: =varCard
-      BorderColor: =varBorder
-      BorderThickness: =1
 - rectKpi2Icon:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
+      Fill: =ColorFade(varGreen, 0.85)
+      Height: =44
+      Width: =44
       X: =562
       Y: =130
-      Width: =44
-      Height: =44
-      Fill: |-
-        =ColorFade(varGreen, 0.85)
 - icoKpi2:
-    Control: Classic/Icon
+    Control: Classic/Icon@2.5.0
     Properties:
+      Color: =varGreen
+      Height: =24
       Icon: =Icon.Check
+      Width: =24
       X: =572
       Y: =140
-      Width: =24
-      Height: =24
-      Color: =varGreen
 - lblKpi2Title:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Active Employees"
-      X: =618
-      Y: =128
-      Width: =166
+      Color: =varMuted
+      Font: =Font.'Segoe UI'
       Height: =24
       Size: =12
-      Color: =varMuted
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-- lblKpi2Value:
-    Control: Label
-    Properties:
-      Text: |-
-        =CountIf(PeoplePulse, EmploymentStatus.Value = "Active")
-      X: =618
-      Y: =150
+      Text: ="Active Employees"
       Width: =166
+      X: =618
+      Y: =128
+- lblKpi2Value:
+    Control: Label@2.5.1
+    Properties:
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
       Height: =44
       Size: =30
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
+      Text: =CountIf(PeoplePulse, EmploymentStatus.Value = "Active")
+      Width: =166
+      X: =618
+      Y: =150
 - lblKpi2Sub:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        =If(CountRows(PeoplePulse) = 0, "0% of workforce", Text(CountIf(PeoplePulse, EmploymentStatus.Value = "Active") / CountRows(PeoplePulse), "0%") & " of workforce")
+      Color: =varMuted
+      Font: =Font.'Segoe UI'
+      Height: =22
+      Size: =11
+      Text: =If(CountRows(PeoplePulse) = 0, "0% of workforce", Round(CountIf(PeoplePulse, EmploymentStatus.Value = "Active") / CountRows(PeoplePulse) * 100, 0) & "% of workforce")
+      Width: =222
       X: =562
       Y: =190
-      Width: =222
-      Height: =22
-      Size: =11
-      Color: =varMuted
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
 - rectKpi3:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =812
-      Y: =110
-      Width: =254
-      Height: =112
-      Fill: =varCard
       BorderColor: =varBorder
       BorderThickness: =1
+      Fill: =varCard
+      Height: =112
+      Width: =254
+      X: =812
+      Y: =110
 - rectKpi3Icon:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
+      Fill: =ColorFade(varAmber, 0.85)
+      Height: =44
+      Width: =44
       X: =832
       Y: =130
-      Width: =44
-      Height: =44
-      Fill: |-
-        =ColorFade(varAmber, 0.85)
 - icoKpi3:
-    Control: Classic/Icon
+    Control: Classic/Icon@2.5.0
     Properties:
+      Color: =varAmber
+      Height: =24
       Icon: =Icon.Clock
+      Width: =24
       X: =842
       Y: =140
-      Width: =24
-      Height: =24
-      Color: =varAmber
 - lblKpi3Title:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Employees on Leave"
-      X: =888
-      Y: =128
-      Width: =166
+      Color: =varMuted
+      Font: =Font.'Segoe UI'
       Height: =24
       Size: =12
-      Color: =varMuted
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-- lblKpi3Value:
-    Control: Label
-    Properties:
-      Text: |-
-        =CountIf(PeoplePulse, EmploymentStatus.Value = "On Leave")
-      X: =888
-      Y: =150
+      Text: ="Employees on Leave"
       Width: =166
+      X: =888
+      Y: =128
+- lblKpi3Value:
+    Control: Label@2.5.1
+    Properties:
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
       Height: =44
       Size: =30
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
+      Text: =CountIf(PeoplePulse, EmploymentStatus.Value = "On Leave")
+      Width: =166
+      X: =888
+      Y: =150
 - lblKpi3Sub:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
+      Color: =varMuted
+      Font: =Font.'Segoe UI'
+      Height: =22
+      Size: =11
       Text: |-
         ="Inactive: " & CountIf(PeoplePulse, EmploymentStatus.Value = "Inactive")
+      Width: =222
       X: =832
       Y: =190
-      Width: =222
-      Height: =22
-      Size: =11
-      Color: =varMuted
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
 - rectKpi4:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
+      BorderColor: =varBorder
+      BorderThickness: =1
+      Fill: =varCard
+      Height: =112
+      Width: =254
       X: =1082
       Y: =110
-      Width: =254
-      Height: =112
-      Fill: =varCard
-      BorderColor: =varBorder
-      BorderThickness: =1
 - rectKpi4Icon:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
+      Fill: =ColorFade(varTeal, 0.85)
+      Height: =44
+      Width: =44
       X: =1102
       Y: =130
-      Width: =44
-      Height: =44
-      Fill: |-
-        =ColorFade(varTeal, 0.85)
 - icoKpi4:
-    Control: Classic/Icon
+    Control: Classic/Icon@2.5.0
     Properties:
-      Icon: =Icon.bookmark
+      Color: =varTeal
+      Height: =24
+      Icon: =Icon.Bookmark
+      Width: =24
       X: =1112
       Y: =140
-      Width: =24
-      Height: =24
-      Color: =varTeal
 - lblKpi4Title:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Average Performance Score"
+      Color: =varMuted
+      Font: =Font.'Segoe UI'
+      Height: =24
+      Size: =12
+      Text: ="Avg Performance Score"
+      Width: =178
       X: =1158
       Y: =128
-      Width: =166
-      Height: =24
-      Size: =12
-      Color: =varMuted
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
 - lblKpi4Value:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        =If(IsEmpty(PerformanceInsights), "--", Text(Average(PerformanceInsights, OverallScore), "0.0"))
-      X: =1158
-      Y: =150
-      Width: =166
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
       Height: =44
       Size: =30
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
+      Text: =If(IsEmpty(PerformanceInsights), "--", Text(Average(PerformanceInsights, OverallScore), "0.0"))
+      Width: =166
+      X: =1158
+      Y: =150
 - lblKpi4Sub:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Out of 100"
+      Color: =varMuted
+      Font: =Font.'Segoe UI'
+      Height: =22
+      Size: =11
+      Text: ="Out of 100"
+      Width: =222
       X: =1102
       Y: =190
-      Width: =222
-      Height: =22
-      Size: =11
-      Color: =varMuted
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
 - rectCardDept:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =272
-      Y: =242
-      Width: =524
-      Height: =240
-      Fill: =varCard
       BorderColor: =varBorder
       BorderThickness: =1
+      Fill: =varCard
+      Height: =240
+      Width: =524
+      X: =272
+      Y: =242
 - lblDeptTitle:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Department Distribution"
-      X: =292
-      Y: =254
-      Width: =400
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
       Height: =28
       Size: =16
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
-- lblDeptSub:
-    Control: Label
-    Properties:
-      Text: |-
-        ="Employees per department"
-      X: =292
-      Y: =280
+      Text: ="Department Distribution"
       Width: =400
+      X: =292
+      Y: =254
+- lblDeptSub:
+    Control: Label@2.5.1
+    Properties:
+      Color: =varMuted
+      Font: =Font.'Segoe UI'
       Height: =22
       Size: =11
-      Color: =varMuted
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
+      Text: ="Employees per department"
+      Width: =400
+      X: =292
+      Y: =280
 - lblDeptName1:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="IT"
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      Height: =24
+      Size: =11
+      Text: =IfError(Index(Choices(PeoplePulse.Department), 1).Value, "")
+      Width: =136
       X: =292
       Y: =314
-      Width: =130
-      Height: =24
-      Size: =12
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
 - rectDeptTrack1:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =428
-      Y: =320
+      Fill: =RGBA(226, 232, 240, 1)
+      Height: =12
+      Visible: =lblDeptName1.Text <> ""
       Width: =290
-      Height: =12
-      Fill: |-
-        =RGBA(226, 232, 240, 1)
-- rectDeptFill1:
-    Control: Rectangle
-    Properties:
       X: =428
       Y: =320
-      Width: |-
-        =290 * CountIf(PeoplePulse, Department.Value = "IT") / Max(1, CountRows(PeoplePulse))
-      Height: =12
-      Fill: =varIndigo
-- lblDeptValue1:
-    Control: Label
+- rectDeptFill1:
+    Control: Rectangle@2.3.0
     Properties:
-      Text: |-
-        =CountIf(PeoplePulse, Department.Value = "IT")
+      Fill: =varIndigo
+      Height: =12
+      Visible: =lblDeptName1.Text <> ""
+      Width: =290 * CountIf(PeoplePulse, Department.Value = lblDeptName1.Text) / Max(1, CountRows(PeoplePulse))
+      X: =428
+      Y: =320
+- lblDeptValue1:
+    Control: Label@2.5.1
+    Properties:
+      Align: =Align.Right
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =24
+      Text: =If(lblDeptName1.Text = "", "", CountIf(PeoplePulse, Department.Value = lblDeptName1.Text))
+      Width: =48
       X: =728
       Y: =314
-      Width: =48
-      Height: =24
-      Size: =13
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
-      Align: =Align.Right
 - lblDeptName2:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="HR"
-      X: =292
-      Y: =346
-      Width: =130
-      Height: =24
-      Size: =12
       Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
+      Font: =Font.'Segoe UI'
+      Height: =24
+      Size: =11
+      Text: =IfError(Index(Choices(PeoplePulse.Department), 2).Value, "")
+      Width: =136
+      X: =292
+      Y: =341
 - rectDeptTrack2:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =428
-      Y: =352
-      Width: =290
+      Fill: =RGBA(226, 232, 240, 1)
       Height: =12
-      Fill: |-
-        =RGBA(226, 232, 240, 1)
+      Visible: =lblDeptName2.Text <> ""
+      Width: =290
+      X: =428
+      Y: =347
 - rectDeptFill2:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =428
-      Y: =352
-      Width: |-
-        =290 * CountIf(PeoplePulse, Department.Value = "HR") / Max(1, CountRows(PeoplePulse))
-      Height: =12
       Fill: =varIndigo
+      Height: =12
+      Visible: =lblDeptName2.Text <> ""
+      Width: =290 * CountIf(PeoplePulse, Department.Value = lblDeptName2.Text) / Max(1, CountRows(PeoplePulse))
+      X: =428
+      Y: =347
 - lblDeptValue2:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        =CountIf(PeoplePulse, Department.Value = "HR")
-      X: =728
-      Y: =346
-      Width: =48
-      Height: =24
-      Size: =13
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
       Align: =Align.Right
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =24
+      Text: =If(lblDeptName2.Text = "", "", CountIf(PeoplePulse, Department.Value = lblDeptName2.Text))
+      Width: =48
+      X: =728
+      Y: =341
 - lblDeptName3:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Finance"
-      X: =292
-      Y: =378
-      Width: =130
-      Height: =24
-      Size: =12
       Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
+      Font: =Font.'Segoe UI'
+      Height: =24
+      Size: =11
+      Text: =IfError(Index(Choices(PeoplePulse.Department), 3).Value, "")
+      Width: =136
+      X: =292
+      Y: =368
 - rectDeptTrack3:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =428
-      Y: =384
-      Width: =290
+      Fill: =RGBA(226, 232, 240, 1)
       Height: =12
-      Fill: |-
-        =RGBA(226, 232, 240, 1)
+      Visible: =lblDeptName3.Text <> ""
+      Width: =290
+      X: =428
+      Y: =374
 - rectDeptFill3:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =428
-      Y: =384
-      Width: |-
-        =290 * CountIf(PeoplePulse, Department.Value = "Finance") / Max(1, CountRows(PeoplePulse))
-      Height: =12
       Fill: =varIndigo
+      Height: =12
+      Visible: =lblDeptName3.Text <> ""
+      Width: =290 * CountIf(PeoplePulse, Department.Value = lblDeptName3.Text) / Max(1, CountRows(PeoplePulse))
+      X: =428
+      Y: =374
 - lblDeptValue3:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        =CountIf(PeoplePulse, Department.Value = "Finance")
-      X: =728
-      Y: =378
-      Width: =48
-      Height: =24
-      Size: =13
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
       Align: =Align.Right
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =24
+      Text: =If(lblDeptName3.Text = "", "", CountIf(PeoplePulse, Department.Value = lblDeptName3.Text))
+      Width: =48
+      X: =728
+      Y: =368
 - lblDeptName4:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Marketing"
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      Height: =24
+      Size: =11
+      Text: =IfError(Index(Choices(PeoplePulse.Department), 4).Value, "")
+      Width: =136
       X: =292
-      Y: =410
-      Width: =130
-      Height: =24
-      Size: =12
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
+      Y: =395
 - rectDeptTrack4:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =428
-      Y: =416
+      Fill: =RGBA(226, 232, 240, 1)
+      Height: =12
+      Visible: =lblDeptName4.Text <> ""
       Width: =290
-      Height: =12
-      Fill: |-
-        =RGBA(226, 232, 240, 1)
-- rectDeptFill4:
-    Control: Rectangle
-    Properties:
       X: =428
-      Y: =416
-      Width: |-
-        =290 * CountIf(PeoplePulse, Department.Value = "Marketing") / Max(1, CountRows(PeoplePulse))
-      Height: =12
+      Y: =401
+- rectDeptFill4:
+    Control: Rectangle@2.3.0
+    Properties:
       Fill: =varIndigo
+      Height: =12
+      Visible: =lblDeptName4.Text <> ""
+      Width: =290 * CountIf(PeoplePulse, Department.Value = lblDeptName4.Text) / Max(1, CountRows(PeoplePulse))
+      X: =428
+      Y: =401
 - lblDeptValue4:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        =CountIf(PeoplePulse, Department.Value = "Marketing")
-      X: =728
-      Y: =410
-      Width: =48
-      Height: =24
-      Size: =13
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
       Align: =Align.Right
-- rectCardAttendance:
-    Control: Rectangle
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =24
+      Text: =If(lblDeptName4.Text = "", "", CountIf(PeoplePulse, Department.Value = lblDeptName4.Text))
+      Width: =48
+      X: =728
+      Y: =395
+- rectDeptTrack5:
+    Control: Rectangle@2.3.0
     Properties:
+      Fill: =RGBA(226, 232, 240, 1)
+      Height: =12
+      Visible: =lblDeptName5.Text <> ""
+      Width: =290
+      X: =428
+      Y: =428
+- rectDeptFill5:
+    Control: Rectangle@2.3.0
+    Properties:
+      Fill: =varIndigo
+      Height: =12
+      Visible: =lblDeptName5.Text <> ""
+      Width: =290 * CountIf(PeoplePulse, Department.Value = lblDeptName5.Text) / Max(1, CountRows(PeoplePulse))
+      X: =428
+      Y: =428
+- lblDeptValue5:
+    Control: Label@2.5.1
+    Properties:
+      Align: =Align.Right
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =24
+      Text: =If(lblDeptName5.Text = "", "", CountIf(PeoplePulse, Department.Value = lblDeptName5.Text))
+      Width: =48
+      X: =728
+      Y: =422
+- lblDeptName6:
+    Control: Label@2.5.1
+    Properties:
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      Height: =24
+      Size: =11
+      Text: =IfError(Index(Choices(PeoplePulse.Department), 6).Value, "")
+      Width: =136
+      X: =292
+      Y: =449
+- rectDeptTrack6:
+    Control: Rectangle@2.3.0
+    Properties:
+      Fill: =RGBA(226, 232, 240, 1)
+      Height: =12
+      Visible: =lblDeptName6.Text <> ""
+      Width: =290
+      X: =428
+      Y: =455
+- rectDeptFill6:
+    Control: Rectangle@2.3.0
+    Properties:
+      Fill: =varIndigo
+      Height: =12
+      Visible: =lblDeptName6.Text <> ""
+      Width: =290 * CountIf(PeoplePulse, Department.Value = lblDeptName6.Text) / Max(1, CountRows(PeoplePulse))
+      X: =428
+      Y: =455
+- lblDeptValue6:
+    Control: Label@2.5.1
+    Properties:
+      Align: =Align.Right
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =24
+      Text: =If(lblDeptName6.Text = "", "", CountIf(PeoplePulse, Department.Value = lblDeptName6.Text))
+      Width: =48
+      X: =728
+      Y: =449
+- rectCardAttendance:
+    Control: Rectangle@2.3.0
+    Properties:
+      BorderColor: =varBorder
+      BorderThickness: =1
+      Fill: =varCard
+      Height: =240
+      Width: =524
       X: =812
       Y: =242
-      Width: =524
-      Height: =240
-      Fill: =varCard
-      BorderColor: =varBorder
-      BorderThickness: =1
 - lblAttendanceTitle:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Attendance Overview"
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =28
+      Size: =16
+      Text: ="Attendance Overview"
+      Width: =400
       X: =832
       Y: =254
-      Width: =400
-      Height: =28
-      Size: =16
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
 - lblAttendanceSub:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Records by attendance status"
+      Color: =varMuted
+      Font: =Font.'Segoe UI'
+      Height: =22
+      Size: =11
+      Text: ="Records by attendance status"
+      Width: =400
       X: =832
       Y: =280
-      Width: =400
-      Height: =22
-      Size: =11
-      Color: =varMuted
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
 - lblAttendanceName1:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Present"
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      Height: =24
+      Size: =11
+      Text: =First(AttendanceLog).AttendanceStatus
+      Width: =136
       X: =832
       Y: =314
-      Width: =130
-      Height: =24
-      Size: =12
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
 - rectAttendanceTrack1:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =968
-      Y: =320
+      Fill: =RGBA(226, 232, 240, 1)
+      Height: =12
+      Visible: =lblAttendanceName1.Text <> ""
       Width: =290
-      Height: =12
-      Fill: |-
-        =RGBA(226, 232, 240, 1)
-- rectAttendanceFill1:
-    Control: Rectangle
-    Properties:
       X: =968
       Y: =320
-      Width: |-
-        =290 * CountIf(AttendanceLog, AttendanceStatus.Value = "Present") / Max(1, CountRows(AttendanceLog))
-      Height: =12
-      Fill: =varGreen
-- lblAttendanceValue1:
-    Control: Label
+- rectAttendanceFill1:
+    Control: Rectangle@2.3.0
     Properties:
-      Text: |-
-        =CountIf(AttendanceLog, AttendanceStatus.Value = "Present")
+      Fill: =Switch(lblAttendanceName1.Text, "Present", varGreen, "Absent", varRed, "Half Day", varAmber, "Work From Home", varIndigo, "Leave", varTeal, varGrey)
+      Height: =12
+      Visible: =lblAttendanceName1.Text <> ""
+      Width: =290 * CountIf(AttendanceLog, AttendanceStatus = lblAttendanceName1.Text) / Max(1, CountRows(AttendanceLog))
+      X: =968
+      Y: =320
+- lblAttendanceValue1:
+    Control: Label@2.5.1
+    Properties:
+      Align: =Align.Right
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =24
+      Text: =If(lblAttendanceName1.Text = "", "", CountIf(AttendanceLog, AttendanceStatus = lblAttendanceName1.Text))
+      Width: =48
       X: =1268
       Y: =314
-      Width: =48
-      Height: =24
-      Size: =13
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
-      Align: =Align.Right
 - lblAttendanceName2:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Absent"
-      X: =832
-      Y: =346
-      Width: =130
-      Height: =24
-      Size: =12
       Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
+      Font: =Font.'Segoe UI'
+      Height: =24
+      Size: =11
+      Text: |-
+        =IfError(
+            Index(
+                SortByColumns(
+                    Distinct(AttendanceLog, AttendanceStatus),
+                    "Value",
+                    SortOrder.Ascending
+                ),
+                2
+            ).Value,
+            ""
+        )
+      Width: =136
+      X: =832
+      Y: =341
 - rectAttendanceTrack2:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =968
-      Y: =352
-      Width: =290
+      Fill: =RGBA(226, 232, 240, 1)
       Height: =12
-      Fill: |-
-        =RGBA(226, 232, 240, 1)
+      Visible: =lblAttendanceName2.Text <> ""
+      Width: =290
+      X: =968
+      Y: =347
 - rectAttendanceFill2:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =968
-      Y: =352
-      Width: |-
-        =290 * CountIf(AttendanceLog, AttendanceStatus.Value = "Absent") / Max(1, CountRows(AttendanceLog))
+      Fill: =Switch(lblAttendanceName2.Text, "Present", varGreen, "Absent", varRed, "Half Day", varAmber, "Work From Home", varIndigo, "Leave", varTeal, varGrey)
       Height: =12
-      Fill: =varRed
+      Visible: =lblAttendanceName2.Text <> ""
+      Width: =290 * CountIf(AttendanceLog, AttendanceStatus = lblAttendanceName2.Text) / Max(1, CountRows(AttendanceLog))
+      X: =968
+      Y: =347
 - lblAttendanceValue2:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        =CountIf(AttendanceLog, AttendanceStatus.Value = "Absent")
-      X: =1268
-      Y: =346
-      Width: =48
-      Height: =24
-      Size: =13
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
       Align: =Align.Right
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =24
+      Text: =If(lblAttendanceName2.Text = "", "", CountIf(AttendanceLog, AttendanceStatus = lblAttendanceName2.Text))
+      Width: =48
+      X: =1268
+      Y: =341
 - lblAttendanceName3:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Half Day"
-      X: =832
-      Y: =378
-      Width: =130
-      Height: =24
-      Size: =12
       Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
+      Font: =Font.'Segoe UI'
+      Height: =24
+      Size: =11
+      Text: |-
+        =IfError(
+            Index(
+                SortByColumns(
+                    Distinct(AttendanceLog, AttendanceStatus),
+                    "Value",
+                    SortOrder.Ascending
+                ),
+                3
+            ).Value,
+            ""
+        )
+      Width: =136
+      X: =832
+      Y: =368
 - rectAttendanceTrack3:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =968
-      Y: =384
-      Width: =290
+      Fill: =RGBA(226, 232, 240, 1)
       Height: =12
-      Fill: |-
-        =RGBA(226, 232, 240, 1)
+      Visible: =lblAttendanceName3.Text <> ""
+      Width: =290
+      X: =968
+      Y: =374
 - rectAttendanceFill3:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =968
-      Y: =384
-      Width: |-
-        =290 * CountIf(AttendanceLog, AttendanceStatus.Value = "Half Day") / Max(1, CountRows(AttendanceLog))
+      Fill: =Switch(lblAttendanceName3.Text, "Present", varGreen, "Absent", varRed, "Half Day", varAmber, "Work From Home", varIndigo, "Leave", varTeal, varGrey)
       Height: =12
-      Fill: =varAmber
+      Visible: =lblAttendanceName3.Text <> ""
+      Width: =290 * CountIf(AttendanceLog, AttendanceStatus = lblAttendanceName3.Text) / Max(1, CountRows(AttendanceLog))
+      X: =968
+      Y: =374
 - lblAttendanceValue3:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        =CountIf(AttendanceLog, AttendanceStatus.Value = "Half Day")
-      X: =1268
-      Y: =378
-      Width: =48
-      Height: =24
-      Size: =13
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
       Align: =Align.Right
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =24
+      Text: =If(lblAttendanceName3.Text = "", "", CountIf(AttendanceLog, AttendanceStatus = lblAttendanceName3.Text))
+      Width: =48
+      X: =1268
+      Y: =368
 - lblAttendanceName4:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Work From Home"
-      X: =832
-      Y: =410
-      Width: =130
-      Height: =24
-      Size: =12
       Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
+      Font: =Font.'Segoe UI'
+      Height: =24
+      Size: =11
+      Text: |-
+        =IfError(
+            Index(
+                SortByColumns(
+                    Distinct(AttendanceLog, AttendanceStatus),
+                    "Value",
+                    SortOrder.Ascending
+                ),
+                4
+            ).Value,
+            ""
+        )
+      Width: =136
+      X: =832
+      Y: =395
 - rectAttendanceTrack4:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =968
-      Y: =416
-      Width: =290
+      Fill: =RGBA(226, 232, 240, 1)
       Height: =12
-      Fill: |-
-        =RGBA(226, 232, 240, 1)
+      Visible: =lblAttendanceName4.Text <> ""
+      Width: =290
+      X: =968
+      Y: =401
 - rectAttendanceFill4:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =968
-      Y: =416
-      Width: |-
-        =290 * CountIf(AttendanceLog, AttendanceStatus.Value = "Work From Home") / Max(1, CountRows(AttendanceLog))
+      Fill: =Switch(lblAttendanceName4.Text, "Present", varGreen, "Absent", varRed, "Half Day", varAmber, "Work From Home", varIndigo, "Leave", varTeal, varGrey)
       Height: =12
-      Fill: =varIndigo
+      Visible: =lblAttendanceName4.Text <> ""
+      Width: =290 * CountIf(AttendanceLog, AttendanceStatus = lblAttendanceName4.Text) / Max(1, CountRows(AttendanceLog))
+      X: =968
+      Y: =401
 - lblAttendanceValue4:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        =CountIf(AttendanceLog, AttendanceStatus.Value = "Work From Home")
-      X: =1268
-      Y: =410
-      Width: =48
-      Height: =24
-      Size: =13
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
       Align: =Align.Right
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =24
+      Text: =If(lblAttendanceName4.Text = "", "", CountIf(AttendanceLog, AttendanceStatus = lblAttendanceName4.Text))
+      Width: =48
+      X: =1268
+      Y: =395
 - lblAttendanceName5:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      Height: =24
+      Size: =11
       Text: |-
-        ="Leave"
+        =IfError(
+            Index(
+                SortByColumns(
+                    Distinct(AttendanceLog, AttendanceStatus),
+                    "Value",
+                    SortOrder.Ascending
+                ),
+                5
+            ).Value,
+            ""
+        )
+      Width: =136
       X: =832
-      Y: =442
-      Width: =130
-      Height: =24
-      Size: =12
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
+      Y: =422
 - rectAttendanceTrack5:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =968
-      Y: =448
+      Fill: =RGBA(226, 232, 240, 1)
+      Height: =12
+      Visible: =lblAttendanceName5.Text <> ""
       Width: =290
-      Height: =12
-      Fill: |-
-        =RGBA(226, 232, 240, 1)
-- rectAttendanceFill5:
-    Control: Rectangle
-    Properties:
       X: =968
-      Y: =448
-      Width: |-
-        =290 * CountIf(AttendanceLog, AttendanceStatus.Value = "Leave") / Max(1, CountRows(AttendanceLog))
+      Y: =428
+- rectAttendanceFill5:
+    Control: Rectangle@2.3.0
+    Properties:
+      Fill: =Switch(lblAttendanceName5.Text, "Present", varGreen, "Absent", varRed, "Half Day", varAmber, "Work From Home", varIndigo, "Leave", varTeal, varGrey)
       Height: =12
-      Fill: =varTeal
+      Visible: =lblAttendanceName5.Text <> ""
+      Width: =290 * CountIf(AttendanceLog, AttendanceStatus = lblAttendanceName5.Text) / Max(1, CountRows(AttendanceLog))
+      X: =968
+      Y: =428
 - lblAttendanceValue5:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        =CountIf(AttendanceLog, AttendanceStatus.Value = "Leave")
-      X: =1268
-      Y: =442
-      Width: =48
-      Height: =24
-      Size: =13
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
       Align: =Align.Right
-- rectCardRating:
-    Control: Rectangle
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =24
+      Text: =If(lblAttendanceName5.Text = "", "", CountIf(AttendanceLog, AttendanceStatus = lblAttendanceName5.Text))
+      Width: =48
+      X: =1268
+      Y: =422
+- lblAttendanceName6:
+    Control: Label@2.5.1
     Properties:
-      X: =272
-      Y: =498
-      Width: =524
-      Height: =252
-      Fill: =varCard
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      Height: =24
+      Size: =11
+      Text: |-
+        =IfError(
+            Index(
+                SortByColumns(
+                    Distinct(AttendanceLog, AttendanceStatus),
+                    "Value",
+                    SortOrder.Ascending
+                ),
+                6
+            ).Value,
+            ""
+        )
+      Width: =136
+      X: =832
+      Y: =449
+- rectAttendanceTrack6:
+    Control: Rectangle@2.3.0
+    Properties:
+      Fill: =RGBA(226, 232, 240, 1)
+      Height: =12
+      Visible: =lblAttendanceName6.Text <> ""
+      Width: =290
+      X: =968
+      Y: =455
+- rectAttendanceFill6:
+    Control: Rectangle@2.3.0
+    Properties:
+      Fill: =Switch(lblAttendanceName6.Text, "Present", varGreen, "Absent", varRed, "Half Day", varAmber, "Work From Home", varIndigo, "Leave", varTeal, varGrey)
+      Height: =12
+      Visible: =lblAttendanceName6.Text <> ""
+      Width: =290 * CountIf(AttendanceLog, AttendanceStatus = lblAttendanceName6.Text) / Max(1, CountRows(AttendanceLog))
+      X: =968
+      Y: =455
+- lblAttendanceValue6:
+    Control: Label@2.5.1
+    Properties:
+      Align: =Align.Right
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =24
+      Text: =If(lblAttendanceName6.Text = "", "", CountIf(AttendanceLog, AttendanceStatus = lblAttendanceName6.Text))
+      Width: =48
+      X: =1268
+      Y: =449
+- rectCardRating:
+    Control: Rectangle@2.3.0
+    Properties:
       BorderColor: =varBorder
       BorderThickness: =1
+      Fill: =varCard
+      Height: =252
+      Width: =524
+      X: =272
+      Y: =498
 - lblRatingTitle:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Performance Rating Distribution"
-      X: =292
-      Y: =510
-      Width: =400
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
       Height: =28
       Size: =16
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
-- lblRatingSub:
-    Control: Label
-    Properties:
-      Text: |-
-        ="Reviews by rating"
-      X: =292
-      Y: =536
+      Text: ="Performance Rating Distribution"
       Width: =400
+      X: =292
+      Y: =510
+- lblRatingSub:
+    Control: Label@2.5.1
+    Properties:
+      Color: =varMuted
+      Font: =Font.'Segoe UI'
       Height: =22
       Size: =11
-      Color: =varMuted
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
+      Text: ="Reviews by rating"
+      Width: =400
+      X: =292
+      Y: =536
 - lblRatingName1:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Excellent"
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      Height: =24
+      Size: =11
+      Text: =IfError(Index(Choices(PerformanceInsights.PerformanceRating), 1).Value, "")
+      Width: =136
       X: =292
       Y: =570
-      Width: =130
-      Height: =24
-      Size: =12
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
 - rectRatingTrack1:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =428
-      Y: =576
+      Fill: =RGBA(226, 232, 240, 1)
+      Height: =12
+      Visible: =lblRatingName1.Text <> ""
       Width: =290
-      Height: =12
-      Fill: |-
-        =RGBA(226, 232, 240, 1)
-- rectRatingFill1:
-    Control: Rectangle
-    Properties:
       X: =428
       Y: =576
-      Width: |-
-        =290 * CountIf(PerformanceInsights, PerformanceRating.Value = "Excellent") / Max(1, CountRows(PerformanceInsights))
-      Height: =12
-      Fill: =varGreen
-- lblRatingValue1:
-    Control: Label
+- rectRatingFill1:
+    Control: Rectangle@2.3.0
     Properties:
-      Text: |-
-        =CountIf(PerformanceInsights, PerformanceRating.Value = "Excellent")
+      Fill: =Switch(lblRatingName1.Text, "Excellent", varGreen, "Good", varTeal, "Average", varAmber, "Needs Improvement", varRed, varIndigo)
+      Height: =12
+      Visible: =lblRatingName1.Text <> ""
+      Width: =290 * CountIf(PerformanceInsights, PerformanceRating.Value = lblRatingName1.Text) / Max(1, CountRows(PerformanceInsights))
+      X: =428
+      Y: =576
+- lblRatingValue1:
+    Control: Label@2.5.1
+    Properties:
+      Align: =Align.Right
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =24
+      Text: =If(lblRatingName1.Text = "", "", CountIf(PerformanceInsights, PerformanceRating.Value = lblRatingName1.Text))
+      Width: =48
       X: =728
       Y: =570
-      Width: =48
-      Height: =24
-      Size: =13
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
-      Align: =Align.Right
 - lblRatingName2:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Good"
-      X: =292
-      Y: =602
-      Width: =130
-      Height: =24
-      Size: =12
       Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
+      Font: =Font.'Segoe UI'
+      Height: =24
+      Size: =11
+      Text: =IfError(Index(Choices(PerformanceInsights.PerformanceRating), 2).Value, "")
+      Width: =136
+      X: =292
+      Y: =596
 - rectRatingTrack2:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =428
-      Y: =608
+      Fill: =RGBA(226, 232, 240, 1)
+      Height: =12
+      Visible: =lblRatingName2.Text <> ""
       Width: =290
-      Height: =12
-      Fill: |-
-        =RGBA(226, 232, 240, 1)
-- rectRatingFill2:
-    Control: Rectangle
-    Properties:
       X: =428
-      Y: =608
-      Width: |-
-        =290 * CountIf(PerformanceInsights, PerformanceRating.Value = "Good") / Max(1, CountRows(PerformanceInsights))
-      Height: =12
-      Fill: =varTeal
-- lblRatingValue2:
-    Control: Label
-    Properties:
-      Text: |-
-        =CountIf(PerformanceInsights, PerformanceRating.Value = "Good")
-      X: =728
       Y: =602
-      Width: =48
-      Height: =24
-      Size: =13
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
+- rectRatingFill2:
+    Control: Rectangle@2.3.0
+    Properties:
+      Fill: =Switch(lblRatingName2.Text, "Excellent", varGreen, "Good", varTeal, "Average", varAmber, "Needs Improvement", varRed, varIndigo)
+      Height: =12
+      Visible: =lblRatingName2.Text <> ""
+      Width: =290 * CountIf(PerformanceInsights, PerformanceRating.Value = lblRatingName2.Text) / Max(1, CountRows(PerformanceInsights))
+      X: =428
+      Y: =602
+- lblRatingValue2:
+    Control: Label@2.5.1
+    Properties:
       Align: =Align.Right
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =24
+      Text: =If(lblRatingName2.Text = "", "", CountIf(PerformanceInsights, PerformanceRating.Value = lblRatingName2.Text))
+      Width: =48
+      X: =728
+      Y: =596
 - lblRatingName3:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Average"
-      X: =292
-      Y: =634
-      Width: =130
-      Height: =24
-      Size: =12
       Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
+      Font: =Font.'Segoe UI'
+      Height: =24
+      Size: =11
+      Text: =IfError(Index(Choices(PerformanceInsights.PerformanceRating), 3).Value, "")
+      Width: =136
+      X: =292
+      Y: =622
 - rectRatingTrack3:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =428
-      Y: =640
-      Width: =290
+      Fill: =RGBA(226, 232, 240, 1)
       Height: =12
-      Fill: |-
-        =RGBA(226, 232, 240, 1)
+      Visible: =lblRatingName3.Text <> ""
+      Width: =290
+      X: =428
+      Y: =628
 - rectRatingFill3:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =428
-      Y: =640
-      Width: |-
-        =290 * CountIf(PerformanceInsights, PerformanceRating.Value = "Average") / Max(1, CountRows(PerformanceInsights))
+      Fill: =Switch(lblRatingName3.Text, "Excellent", varGreen, "Good", varTeal, "Average", varAmber, "Needs Improvement", varRed, varIndigo)
       Height: =12
-      Fill: =varAmber
+      Visible: =lblRatingName3.Text <> ""
+      Width: =290 * CountIf(PerformanceInsights, PerformanceRating.Value = lblRatingName3.Text) / Max(1, CountRows(PerformanceInsights))
+      X: =428
+      Y: =628
 - lblRatingValue3:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        =CountIf(PerformanceInsights, PerformanceRating.Value = "Average")
-      X: =728
-      Y: =634
-      Width: =48
-      Height: =24
-      Size: =13
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
       Align: =Align.Right
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =24
+      Text: =If(lblRatingName3.Text = "", "", CountIf(PerformanceInsights, PerformanceRating.Value = lblRatingName3.Text))
+      Width: =48
+      X: =728
+      Y: =622
 - lblRatingName4:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Needs Improvement"
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      Height: =24
+      Size: =11
+      Text: =IfError(Index(Choices(PerformanceInsights.PerformanceRating), 4).Value, "")
+      Width: =136
       X: =292
-      Y: =666
-      Width: =130
-      Height: =24
-      Size: =12
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
+      Y: =648
 - rectRatingTrack4:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =428
-      Y: =672
+      Fill: =RGBA(226, 232, 240, 1)
+      Height: =12
+      Visible: =lblRatingName4.Text <> ""
       Width: =290
-      Height: =12
-      Fill: |-
-        =RGBA(226, 232, 240, 1)
-- rectRatingFill4:
-    Control: Rectangle
-    Properties:
       X: =428
-      Y: =672
-      Width: |-
-        =290 * CountIf(PerformanceInsights, PerformanceRating.Value = "Needs Improvement") / Max(1, CountRows(PerformanceInsights))
+      Y: =654
+- rectRatingFill4:
+    Control: Rectangle@2.3.0
+    Properties:
+      Fill: =Switch(lblRatingName4.Text, "Excellent", varGreen, "Good", varTeal, "Average", varAmber, "Needs Improvement", varRed, varIndigo)
       Height: =12
-      Fill: =varRed
+      Visible: =lblRatingName4.Text <> ""
+      Width: =290 * CountIf(PerformanceInsights, PerformanceRating.Value = lblRatingName4.Text) / Max(1, CountRows(PerformanceInsights))
+      X: =428
+      Y: =654
 - lblRatingValue4:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        =CountIf(PerformanceInsights, PerformanceRating.Value = "Needs Improvement")
-      X: =728
-      Y: =666
-      Width: =48
-      Height: =24
-      Size: =13
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
       Align: =Align.Right
-- lblRatingAvg:
-    Control: Label
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =24
+      Text: =If(lblRatingName4.Text = "", "", CountIf(PerformanceInsights, PerformanceRating.Value = lblRatingName4.Text))
+      Width: =48
+      X: =728
+      Y: =648
+- lblRatingName5:
+    Control: Label@2.5.1
     Properties:
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      Height: =24
+      Size: =11
+      Text: =IfError(Index(Choices(PerformanceInsights.PerformanceRating), 5).Value, "")
+      Width: =136
+      X: =292
+      Y: =674
+- rectRatingTrack5:
+    Control: Rectangle@2.3.0
+    Properties:
+      Fill: =RGBA(226, 232, 240, 1)
+      Height: =12
+      Visible: =lblRatingName5.Text <> ""
+      Width: =290
+      X: =428
+      Y: =680
+- rectRatingFill5:
+    Control: Rectangle@2.3.0
+    Properties:
+      Fill: =Switch(lblRatingName5.Text, "Excellent", varGreen, "Good", varTeal, "Average", varAmber, "Needs Improvement", varRed, varIndigo)
+      Height: =12
+      Visible: =lblRatingName5.Text <> ""
+      Width: =290 * CountIf(PerformanceInsights, PerformanceRating.Value = lblRatingName5.Text) / Max(1, CountRows(PerformanceInsights))
+      X: =428
+      Y: =680
+- lblRatingValue5:
+    Control: Label@2.5.1
+    Properties:
+      Align: =Align.Right
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =24
+      Text: =If(lblRatingName5.Text = "", "", CountIf(PerformanceInsights, PerformanceRating.Value = lblRatingName5.Text))
+      Width: =48
+      X: =728
+      Y: =674
+- lblRatingAvg:
+    Control: Label@2.5.1
+    Properties:
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =22
+      Size: =12
       Text: |-
         =If(IsEmpty(PerformanceInsights), "Average score: --", "Average score: " & Text(Average(PerformanceInsights, OverallScore), "0.0") & " / 100")
-      X: =292
-      Y: =700
       Width: =484
-      Height: =22
-      Size: =12
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
+      X: =292
+      Y: =704
 - rectRatingAvgTrack:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =292
-      Y: =726
+      Fill: =RGBA(226, 232, 240, 1)
+      Height: =10
       Width: =484
-      Height: =10
-      Fill: |-
-        =RGBA(226, 232, 240, 1)
-- rectRatingAvgFill:
-    Control: Rectangle
-    Properties:
       X: =292
-      Y: =726
-      Width: |-
-        =If(IsEmpty(PerformanceInsights), 0, 484 * Average(PerformanceInsights, OverallScore) / 100)
-      Height: =10
-      Fill: =varTeal
-- rectCardGoal:
-    Control: Rectangle
+      Y: =730
+- rectRatingAvgFill:
+    Control: Rectangle@2.3.0
     Properties:
-      X: =812
-      Y: =498
-      Width: =524
-      Height: =252
-      Fill: =varCard
+      Fill: =varTeal
+      Height: =10
+      Width: =If(IsEmpty(PerformanceInsights), 0, 484 * Average(PerformanceInsights, OverallScore) / 100)
+      X: =292
+      Y: =730
+- rectCardGoal:
+    Control: Rectangle@2.3.0
+    Properties:
       BorderColor: =varBorder
       BorderThickness: =1
+      Fill: =varCard
+      Height: =252
+      Width: =524
+      X: =812
+      Y: =498
 - lblGoalTitle:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Goal Progress Overview"
-      X: =832
-      Y: =510
-      Width: =400
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
       Height: =28
       Size: =16
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
-- lblGoalSub:
-    Control: Label
-    Properties:
-      Text: |-
-        ="Goals by status"
-      X: =832
-      Y: =536
+      Text: ="Goal Progress Overview"
       Width: =400
+      X: =832
+      Y: =510
+- lblGoalSub:
+    Control: Label@2.5.1
+    Properties:
+      Color: =varMuted
+      Font: =Font.'Segoe UI'
       Height: =22
       Size: =11
-      Color: =varMuted
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
+      Text: ="Goals by status"
+      Width: =400
+      X: =832
+      Y: =536
 - lblGoalName1:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Not Started"
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      Height: =24
+      Size: =11
+      Text: =IfError(Index(Choices(GrowthTracker.GoalStatus), 1).Value, "")
+      Width: =136
       X: =832
       Y: =570
-      Width: =130
-      Height: =24
-      Size: =12
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
 - rectGoalTrack1:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =968
-      Y: =576
+      Fill: =RGBA(226, 232, 240, 1)
+      Height: =12
+      Visible: =lblGoalName1.Text <> ""
       Width: =290
-      Height: =12
-      Fill: |-
-        =RGBA(226, 232, 240, 1)
-- rectGoalFill1:
-    Control: Rectangle
-    Properties:
       X: =968
       Y: =576
-      Width: |-
-        =290 * CountIf(GrowthTracker, GoalStatus.Value = "Not Started") / Max(1, CountRows(GrowthTracker))
-      Height: =12
-      Fill: =varGrey
-- lblGoalValue1:
-    Control: Label
+- rectGoalFill1:
+    Control: Rectangle@2.3.0
     Properties:
-      Text: |-
-        =CountIf(GrowthTracker, GoalStatus.Value = "Not Started")
+      Fill: =Switch(lblGoalName1.Text, "Not Started", varGrey, "In Progress", varIndigo, "Completed", varGreen, "Overdue", varRed, varTeal)
+      Height: =12
+      Visible: =lblGoalName1.Text <> ""
+      Width: =290 * CountIf(GrowthTracker, GoalStatus.Value = lblGoalName1.Text) / Max(1, CountRows(GrowthTracker))
+      X: =968
+      Y: =576
+- lblGoalValue1:
+    Control: Label@2.5.1
+    Properties:
+      Align: =Align.Right
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =24
+      Text: =If(lblGoalName1.Text = "", "", CountIf(GrowthTracker, GoalStatus.Value = lblGoalName1.Text))
+      Width: =48
       X: =1268
       Y: =570
-      Width: =48
-      Height: =24
-      Size: =13
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
-      Align: =Align.Right
 - lblGoalName2:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="In Progress"
-      X: =832
-      Y: =602
-      Width: =130
-      Height: =24
-      Size: =12
       Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
+      Font: =Font.'Segoe UI'
+      Height: =24
+      Size: =11
+      Text: =IfError(Index(Choices(GrowthTracker.GoalStatus), 2).Value, "")
+      Width: =136
+      X: =832
+      Y: =596
 - rectGoalTrack2:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =968
-      Y: =608
+      Fill: =RGBA(226, 232, 240, 1)
+      Height: =12
+      Visible: =lblGoalName2.Text <> ""
       Width: =290
-      Height: =12
-      Fill: |-
-        =RGBA(226, 232, 240, 1)
-- rectGoalFill2:
-    Control: Rectangle
-    Properties:
       X: =968
-      Y: =608
-      Width: |-
-        =290 * CountIf(GrowthTracker, GoalStatus.Value = "In Progress") / Max(1, CountRows(GrowthTracker))
-      Height: =12
-      Fill: =varIndigo
-- lblGoalValue2:
-    Control: Label
-    Properties:
-      Text: |-
-        =CountIf(GrowthTracker, GoalStatus.Value = "In Progress")
-      X: =1268
       Y: =602
-      Width: =48
-      Height: =24
-      Size: =13
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
+- rectGoalFill2:
+    Control: Rectangle@2.3.0
+    Properties:
+      Fill: =Switch(lblGoalName2.Text, "Not Started", varGrey, "In Progress", varIndigo, "Completed", varGreen, "Overdue", varRed, varTeal)
+      Height: =12
+      Visible: =lblGoalName2.Text <> ""
+      Width: =290 * CountIf(GrowthTracker, GoalStatus.Value = lblGoalName2.Text) / Max(1, CountRows(GrowthTracker))
+      X: =968
+      Y: =602
+- lblGoalValue2:
+    Control: Label@2.5.1
+    Properties:
       Align: =Align.Right
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =24
+      Text: =If(lblGoalName2.Text = "", "", CountIf(GrowthTracker, GoalStatus.Value = lblGoalName2.Text))
+      Width: =48
+      X: =1268
+      Y: =596
 - lblGoalName3:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Completed"
-      X: =832
-      Y: =634
-      Width: =130
-      Height: =24
-      Size: =12
       Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
+      Font: =Font.'Segoe UI'
+      Height: =24
+      Size: =11
+      Text: =IfError(Index(Choices(GrowthTracker.GoalStatus), 3).Value, "")
+      Width: =136
+      X: =832
+      Y: =622
 - rectGoalTrack3:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =968
-      Y: =640
-      Width: =290
+      Fill: =RGBA(226, 232, 240, 1)
       Height: =12
-      Fill: |-
-        =RGBA(226, 232, 240, 1)
+      Visible: =lblGoalName3.Text <> ""
+      Width: =290
+      X: =968
+      Y: =628
 - rectGoalFill3:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =968
-      Y: =640
-      Width: |-
-        =290 * CountIf(GrowthTracker, GoalStatus.Value = "Completed") / Max(1, CountRows(GrowthTracker))
+      Fill: =Switch(lblGoalName3.Text, "Not Started", varGrey, "In Progress", varIndigo, "Completed", varGreen, "Overdue", varRed, varTeal)
       Height: =12
-      Fill: =varGreen
+      Visible: =lblGoalName3.Text <> ""
+      Width: =290 * CountIf(GrowthTracker, GoalStatus.Value = lblGoalName3.Text) / Max(1, CountRows(GrowthTracker))
+      X: =968
+      Y: =628
 - lblGoalValue3:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        =CountIf(GrowthTracker, GoalStatus.Value = "Completed")
-      X: =1268
-      Y: =634
-      Width: =48
-      Height: =24
-      Size: =13
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
       Align: =Align.Right
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =24
+      Text: =If(lblGoalName3.Text = "", "", CountIf(GrowthTracker, GoalStatus.Value = lblGoalName3.Text))
+      Width: =48
+      X: =1268
+      Y: =622
 - lblGoalName4:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        ="Overdue"
-      X: =832
-      Y: =666
-      Width: =130
-      Height: =24
-      Size: =12
       Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
+      Font: =Font.'Segoe UI'
+      Height: =24
+      Size: =11
+      Text: =IfError(Index(Choices(GrowthTracker.GoalStatus), 4).Value, "")
+      Width: =136
+      X: =832
+      Y: =648
 - rectGoalTrack4:
-    Control: Rectangle
+    Control: Rectangle@2.3.0
     Properties:
-      X: =968
-      Y: =672
+      Fill: =RGBA(226, 232, 240, 1)
+      Height: =12
+      Visible: =lblGoalName4.Text <> ""
       Width: =290
-      Height: =12
-      Fill: |-
-        =RGBA(226, 232, 240, 1)
-- rectGoalFill4:
-    Control: Rectangle
-    Properties:
       X: =968
-      Y: =672
-      Width: |-
-        =290 * CountIf(GrowthTracker, GoalStatus.Value = "Overdue") / Max(1, CountRows(GrowthTracker))
+      Y: =654
+- rectGoalFill4:
+    Control: Rectangle@2.3.0
+    Properties:
+      Fill: =Switch(lblGoalName4.Text, "Not Started", varGrey, "In Progress", varIndigo, "Completed", varGreen, "Overdue", varRed, varTeal)
       Height: =12
-      Fill: =varRed
+      Visible: =lblGoalName4.Text <> ""
+      Width: =290 * CountIf(GrowthTracker, GoalStatus.Value = lblGoalName4.Text) / Max(1, CountRows(GrowthTracker))
+      X: =968
+      Y: =654
 - lblGoalValue4:
-    Control: Label
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        =CountIf(GrowthTracker, GoalStatus.Value = "Overdue")
-      X: =1268
-      Y: =666
-      Width: =48
-      Height: =24
-      Size: =13
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
       Align: =Align.Right
-- lblGoalAvg:
-    Control: Label
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =24
+      Text: =If(lblGoalName4.Text = "", "", CountIf(GrowthTracker, GoalStatus.Value = lblGoalName4.Text))
+      Width: =48
+      X: =1268
+      Y: =648
+- lblGoalName5:
+    Control: Label@2.5.1
     Properties:
-      Text: |-
-        =If(IsEmpty(GrowthTracker), "Average progress: --", "Average progress: " & Text(Average(GrowthTracker, Progress), "0.0") & "%")
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      Height: =24
+      Size: =11
+      Text: =IfError(Index(Choices(GrowthTracker.GoalStatus), 5).Value, "")
+      Width: =136
       X: =832
-      Y: =700
-      Width: =484
+      Y: =674
+- rectGoalTrack5:
+    Control: Rectangle@2.3.0
+    Properties:
+      Fill: =RGBA(226, 232, 240, 1)
+      Height: =12
+      Visible: =lblGoalName5.Text <> ""
+      Width: =290
+      X: =968
+      Y: =680
+- rectGoalFill5:
+    Control: Rectangle@2.3.0
+    Properties:
+      Fill: =Switch(lblGoalName5.Text, "Not Started", varGrey, "In Progress", varIndigo, "Completed", varGreen, "Overdue", varRed, varTeal)
+      Height: =12
+      Visible: =lblGoalName5.Text <> ""
+      Width: =290 * CountIf(GrowthTracker, GoalStatus.Value = lblGoalName5.Text) / Max(1, CountRows(GrowthTracker))
+      X: =968
+      Y: =680
+- lblGoalValue5:
+    Control: Label@2.5.1
+    Properties:
+      Align: =Align.Right
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
+      Height: =24
+      Text: =If(lblGoalName5.Text = "", "", CountIf(GrowthTracker, GoalStatus.Value = lblGoalName5.Text))
+      Width: =48
+      X: =1268
+      Y: =674
+- lblGoalAvg:
+    Control: Label@2.5.1
+    Properties:
+      Color: =varText
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Bold
       Height: =22
       Size: =12
-      Color: =varText
-      Font: |-
-        =Font.'Segoe UI'
-      VerticalAlign: =VerticalAlign.Middle
-      FontWeight: =FontWeight.Bold
-- rectGoalAvgTrack:
-    Control: Rectangle
-    Properties:
-      X: =832
-      Y: =726
+      Text: |-
+        =If(IsEmpty(GrowthTracker), "Average progress: --", "Average progress: " & Text(Average(GrowthTracker, Progress), "0.0") & "%")
       Width: =484
-      Height: =10
-      Fill: |-
-        =RGBA(226, 232, 240, 1)
-- rectGoalAvgFill:
-    Control: Rectangle
-    Properties:
       X: =832
-      Y: =726
-      Width: |-
-        =If(IsEmpty(GrowthTracker), 0, 484 * Average(GrowthTracker, Progress) / 100)
+      Y: =704
+- rectGoalAvgTrack:
+    Control: Rectangle@2.3.0
+    Properties:
+      Fill: =RGBA(226, 232, 240, 1)
       Height: =10
+      Width: =484
+      X: =832
+      Y: =730
+- rectGoalAvgFill:
+    Control: Rectangle@2.3.0
+    Properties:
       Fill: =varIndigo
+      Height: =10
+      Width: =If(IsEmpty(GrowthTracker), 0, 484 * Average(GrowthTracker, Progress) / 100)
+      X: =832
+      Y: =730
